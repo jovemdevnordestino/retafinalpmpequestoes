@@ -43,7 +43,7 @@ textarea{width:100%;margin-top:10px}
 body.focus .top,body.focus .crumb,body.focus .filters,body.focus .src,body.focus .ic,body.focus .toolbar,body.focus .short,body.focus .sub,body.focus .qn small{display:none}
 body.focus #app{max-width:820px;padding-top:56px}body.focus .head{border:0;padding:0}
 </style></head><body>
-<header class="top"><div class="in"><b class="logo">🎯 Simulados PMPE</b><span id="nav"></span><span class="sp"></span><button id="fm" title="Diminuir fonte">A−</button><button id="fp" title="Aumentar fonte">A+</button><button id="thm" title="Tema claro/escuro">◐</button><button id="foc" title="Modo foco (F)">⛶ Foco</button></div></header>
+<header class="top"><div class="in"><b class="logo">🎯 Simulados PMPE</b><span id="nav"></span><span class="sp"></span><button id="fm" title="Diminuir fonte">A−</button><button id="fp" title="Aumentar fonte">A+</button><button id="thm" title="Tema claro/escuro">◐</button><button id="out" title="Sair">⎋ Sair</button><button id="foc" title="Modo foco (F)">⛶ Foco</button></div></header>
 <main id="app"></main><button id="xf" hidden>✕ Sair do foco</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -55,18 +55,14 @@ let bank=new Map(),ans={},meta={},V={disc:null,filter:'all',i:0,q:'',tab:'q',foc
 try{const t=localStorage.getItem('th');if(t)document.documentElement.dataset.theme=t}catch(e){}
 function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('th',r.dataset.theme)}catch(e){}}
 
-/* ---------- armazenamento: db do artefato, com localStorage de reserva ---------- */
-async function initStore(){
- try{const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]);
-  const user=await claude.use('user');const id=user&&await user.id();
-  if(db&&id){const col=db.collection('data/users/'+id);
-   return{kind:'nuvem',
-    async load(){const s=await col.get();return s.docs.map(d=>({id:d.id,...d.data()}))},
-    async put(k,o){await col.doc(k).set(o)}}}}catch(e){}
- return{kind:'local',
-  async load(){try{return JSON.parse(localStorage.getItem('sim')||'[]')}catch(e){return[]}},
-  async put(k,o){try{const a=JSON.parse(localStorage.getItem('sim')||'[]').filter(d=>d.id!==k);a.push({id:k,...o});localStorage.setItem('sim',JSON.stringify(a))}catch(e){}}};
-}
+/* ---------- Supabase + login por código fixo ---------- */
+const SB_URL='COLE_AQUI_A_URL_DO_PROJETO',SB_KEY='sb_publishable_ORHDh82qeSZSt3HG8AUxeQ_D7YD89yV';
+let CODE='';try{CODE=localStorage.getItem('pcode')||''}catch(e){}
+async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ if(!r.ok){const t=await r.text();throw new Error(/codigo/i.test(t)?'codigo':'erro '+r.status)}const x=await r.text();return x?JSON.parse(x):null}
+async function initStore(){return{kind:'supabase',
+ async load(){const d=await rpc('pmpe_load',{c:CODE}),a=(d.pdfs||[]).map(p=>({id:p.id,...p.data}));if(d.estado)a.push({id:'progresso',...d.estado});return a},
+ async put(k,o){if(k==='progresso')await rpc('pmpe_save_estado',{c:CODE,d:o});else await rpc('pmpe_save_pdf',{c:CODE,pid:k,d:o})}}}
 function absorb(p){for(const q of p.qs||[])if(!bank.has(q.id))bank.set(q.id,{...q,disc:p.disc,tema:p.tema,src:p.name})}
 
 /* ---------- leitura do PDF ---------- */
@@ -179,7 +175,11 @@ document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target
  if(k==='ARROWRIGHT')$('#nx')?.click();else if(k==='ARROWLEFT')$('#pv')?.click();else if(k==='F')foc(!V.focus);else if(k==='ESCAPE')foc(false);else if(k==='R')$('#vr')?.click();
  else if(/^[A-E1-5]$/.test(k)){const l=LT[/\d/.test(k)?+k-1:LT.indexOf(k)];document.querySelector('.al[data-l="'+l+'"]:not(.done)')?.click()}});
 setInterval(()=>{const e=$('#tm');if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000);
-(async()=>{store=await initStore();
- try{for(const d of await store.load()){if(d.id==='progresso'){ans=d.ans||{};meta=d.meta||{}}else absorb(d)}}catch(e){LOGS=['Não consegui carregar os dados salvos.']}
- if(!bank.size)V.tab='imp';render()})();
+async function boot(){try{for(const d of await store.load()){if(d.id==='progresso'){ans=d.ans||{};meta=d.meta||{}}else absorb(d)}}
+ catch(e){if(e.message==='codigo'){CODE='';try{localStorage.removeItem('pcode')}catch(_){}return login('Código inválido.')}return login('Não consegui conectar ('+e.message+').')}
+ if(!bank.size)V.tab='imp';render()}
+function login(msg){$('#nav').innerHTML='';$('#app').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><div class="qn">🔒 Entrar</div><p class="mu">${esc(msg||'Digite seu código de acesso.')}</p><input id="cd" type="password" placeholder="Código" style="width:100%"><button class="p" id="ok" style="width:100%;margin-top:10px">Entrar</button></div>`;
+ const go=()=>{CODE=$('#cd').value.trim();if(!CODE)return;try{localStorage.setItem('pcode',CODE)}catch(e){}boot()};$('#ok').onclick=go;$('#cd').onkeydown=e=>{if(e.key==='Enter')go()}}
+$('#out').onclick=()=>{try{localStorage.removeItem('pcode')}catch(e){}location.reload()};
+(async()=>{store=await initStore();if(!SB_URL.startsWith('http'))return login('Falta configurar SB_URL no arquivo.');CODE?boot():login()})();
 </script></body></html>
