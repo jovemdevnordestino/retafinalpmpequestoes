@@ -3,69 +3,185 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulados PMPE</title>
 <style>
-:root{--bg:#eceeef;--sf:#fff;--tx:#222;--mu:#6b6f73;--bd:#d9dcde;--ac:#1d7fd1;--ok:#1a9a45;--okb:#dcf3e3;--er:#c62828;--erb:#fbe3e1;--top:#2f3a44;--alt:#f5f5f5;--fs:17px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--sf:#1f2227;--tx:#e8e8e6;--mu:#9b9fa3;--bd:#363a41;--ac:#5aaaf0;--ok:#5fd18a;--okb:#16301f;--er:#ff8a80;--erb:#3a1c1a;--top:#0d0f12;--alt:#252930;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14161a;--sf:#1f2227;--tx:#e8e8e6;--mu:#9b9fa3;--bd:#363a41;--ac:#5aaaf0;--ok:#5fd18a;--okb:#16301f;--er:#ff8a80;--erb:#3a1c1a;--top:#0d0f12;--alt:#252930;color-scheme:dark}
+:root{--bg:#eceeef;--sf:#fff;--tx:#222;--mu:#6b6f73;--bd:#d9dcde;--ac:#1d7fd1;--ok:#1a9a45;--okb:#dcf3e3;--er:#c62828;--erb:#fbe3e1;--top:#2f3a44;--alt:#f5f5f5;--wn:#9a6700;--fs:17px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--sf:#1f2227;--tx:#e8e8e6;--mu:#9b9fa3;--bd:#363a41;--ac:#5aaaf0;--ok:#5fd18a;--okb:#16301f;--er:#ff8a80;--erb:#3a1c1a;--top:#0d0f12;--alt:#252930;--wn:#e3b341;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161a;--sf:#1f2227;--tx:#e8e8e6;--mu:#9b9fa3;--bd:#363a41;--ac:#5aaaf0;--ok:#5fd18a;--okb:#16301f;--er:#ff8a80;--erb:#3a1c1a;--top:#0d0f12;--alt:#252930;--wn:#e3b341;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
 .top{background:var(--top);color:#fff}.top .in{max-width:980px;margin:0 auto;padding:8px 14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .logo{margin-right:10px}.sp{flex:1}
+#nav{order:9;width:100%;display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:6px;padding:6px 11px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .top button{background:transparent;color:#cfd6dc;border:0;border-bottom:3px solid transparent;border-radius:0}.top button.sel{color:#fff;border-bottom-color:var(--ac)}
 #app{max-width:980px;margin:0 auto;padding:12px 14px 40px}
-.crumb{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ac);margin:4px 0 10px}.crumb b{font-weight:500}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ac);margin:4px 0 10px;flex-wrap:wrap}.crumb b{font-weight:500}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters select{max-width:100%}
 select,input,textarea{font:inherit;font-size:14px;padding:6px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--sf);color:var(--tx)}
-.card{background:var(--sf);border:1px solid var(--bd);padding:16px 18px;border-radius:4px}
+.card{background:var(--sf);border:1px solid var(--bd);padding:16px 18px;border-radius:4px;margin-bottom:12px}
 .head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding-bottom:10px}
 .qn{font-size:1.15em}.qn small{font-size:.65em;color:var(--mu)}.g{color:var(--ok);font-weight:600}.rd{color:var(--er);font-weight:600}
 .sub{font-size:13px;color:var(--mu)}.sub u{color:var(--ac)}
 .ic{display:flex;gap:4px;align-items:flex-start}.ic button{font-size:20px;line-height:1;padding:4px 8px;border:0;background:transparent;color:var(--mu)}.ic button.on{color:#e6a700}
-.src{font-size:13.5px;font-weight:600;padding:10px 0;color:var(--tx)}.src{opacity:.75}
+.src{font-size:13.5px;font-weight:600;padding:10px 0;color:var(--tx);opacity:.75;overflow-wrap:anywhere}
 .ctxd{margin:6px 0}.ctxd summary{color:var(--ac);font-weight:600;cursor:pointer;font-size:1.1em}.ctx{white-space:pre-wrap;font-size:.9em;color:var(--mu);border-left:3px solid var(--bd);padding-left:10px;margin-top:8px;max-height:260px;overflow:auto}
 .stem{font-size:1.15em;margin:14px 0}
 .al{display:flex;gap:12px;align-items:flex-start;padding:9px 10px;cursor:pointer;background:var(--alt);border-bottom:1px solid var(--bd)}.al:nth-child(odd){background:var(--sf)}
 .al:hover{filter:brightness(.97)}.ci{flex:none;width:26px;height:26px;border:1px solid var(--mu);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--mu);margin-top:1px}
-.tx{flex:1}.al.ok{background:var(--okb)}.al.ok .ci{background:var(--ok);border-color:var(--ok);color:#fff}.al.er{background:var(--erb)}.al.er .ci{background:var(--er);border-color:var(--er);color:#fff}
+.tx{flex:1;min-width:0;overflow-wrap:anywhere}.al.ok{background:var(--okb)}.al.ok .ci{background:var(--ok);border-color:var(--ok);color:#fff}.al.er{background:var(--erb)}.al.er .ci{background:var(--er);border-color:var(--er);color:#fff}
+.al.pick .ci{background:var(--ac);border-color:var(--ac);color:#fff}.al.pick{box-shadow:inset 3px 0 0 var(--ac)}
 .al.cut .tx{text-decoration:line-through;opacity:.4}.al.done{cursor:default}
 .sc{border:0;background:transparent;color:var(--mu);opacity:.6;padding:0 4px}
 .vd{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-size:1.2em}.vd.g{color:var(--ok)}.vd.rd{color:var(--er)}.vd a{color:var(--ac)}.vd .ico{font-size:1.1em}
-.exp{white-space:pre-wrap;font-size:.92em;padding:12px;margin:8px 0;border:1px solid var(--bd);background:var(--bg);border-radius:6px}
+.exp{white-space:pre-wrap;font-size:.92em;padding:12px;margin:8px 0;border:1px solid var(--bd);background:var(--bg);border-radius:6px;overflow-wrap:anywhere}
 textarea{width:100%;margin-top:10px}
-.toolbar,.nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}.nav{justify-content:space-between}
+.toolbar,.nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}.nav{justify-content:space-between}
 .nav .p,.p{background:var(--ac);color:#fff;border-color:var(--ac)}#go{width:64px}
+.danger{color:var(--er);border-color:var(--er)}
 .short{font-size:12px;color:var(--mu);margin-top:14px;border-top:1px solid var(--bd);padding-top:8px}
 .warn{font-size:13px;color:var(--er)}.mu{color:var(--mu);font-size:14px}
+.note{font-size:14px;color:var(--wn);border:1px solid var(--wn);border-radius:6px;padding:8px 10px;margin-bottom:10px}
 .grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.gb{min-width:44px}.gb.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.gb.er{background:var(--er);color:#fff;border-color:var(--er)}
+.gb.ans{background:var(--alt);border-color:var(--ac)}.gb.cur{outline:2px solid var(--ac);outline-offset:1px}.gb.flag{box-shadow:inset 0 -4px 0 #e6a700}
 .drop{border:2px dashed var(--bd);border-radius:8px;padding:22px;text-align:center;cursor:pointer;margin:12px 0}.drop.on{border-color:var(--ac)}
 .srow{margin:14px 0}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
-#xf{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:5;background:var(--top);color:#fff;border:0;opacity:.85}
-body.focus .top,body.focus .crumb,body.focus .filters,body.focus .src,body.focus .ic,body.focus .toolbar,body.focus .short,body.focus .sub,body.focus .qn small{display:none}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--bd);padding:10px 0}.item>div:first-child{flex:1;min-width:200px;overflow-wrap:anywhere}.item .row{margin:0}
+.form label.f{display:block;font-size:14px;margin-top:12px}.form label.f>input:not([type=checkbox]),.form label.f>select{display:block;width:100%;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.chk{max-height:170px;overflow:auto;border:1px solid var(--bd);border-radius:6px;padding:6px 8px;font-size:13.5px}.chk label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;overflow-wrap:anywhere}
+.chkt{font-size:13px;color:var(--mu);margin-bottom:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}.tile{border:1px solid var(--bd);border-radius:6px;padding:10px}.tile b{display:block;font-size:1.5em;line-height:1.2}.tile span{font-size:12.5px;color:var(--mu)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:8px}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd)}td.n,th.n{text-align:right;white-space:nowrap}
+.chart{display:flex;align-items:flex-end;gap:2px;height:140px;margin-top:22px;border-bottom:1px solid var(--bd)}.col{flex:1;max-width:46px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;min-width:0}.col i{display:block;width:100%;max-width:24px;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px}.col small{font-size:10.5px;color:var(--mu);white-space:nowrap}
+.xl{display:flex;gap:2px;font-size:11px;color:var(--mu)}.xl span{flex:1;max-width:46px;text-align:center;overflow:visible;white-space:nowrap}
+.simbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.clock{font-size:1.25em;font-variant-numeric:tabular-nums;font-weight:600}.clock.low{color:var(--er)}
+.flash{min-height:180px;display:grid;place-items:center;text-align:center;white-space:pre-wrap;border:1px solid var(--bd);border-radius:8px;padding:20px;margin-top:12px;cursor:pointer;overflow-wrap:anywhere}
+#xf{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:6;background:var(--top);color:#fff;border:0;opacity:.85}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:9;background:var(--top);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;max-width:92vw;box-shadow:0 4px 14px #0005}
+body.focus .top,body.focus .crumb,body.focus .filters,body.focus .src,body.focus .ic,body.focus .toolbar,body.focus .short,body.focus .sub,body.focus .qn small,body.focus .extra{display:none}
 body.focus #app{max-width:820px;padding-top:56px}body.focus .head{border:0;padding:0}
+@media (max-width:560px){.top .in{gap:0;padding:6px 8px}.logo{font-size:14px;margin-right:2px}.top .in>button{padding:6px}.lb{display:none}}
 </style></head><body>
-<header class="top"><div class="in"><b class="logo">🎯 Simulados PMPE</b><span id="nav"></span><span class="sp"></span><button id="fm" title="Diminuir fonte">A−</button><button id="fp" title="Aumentar fonte">A+</button><button id="thm" title="Tema claro/escuro">◐</button><button id="out" title="Sair">⎋ Sair</button><button id="foc" title="Modo foco (F)">⛶ Foco</button></div></header>
-<main id="app"></main><button id="xf" hidden>✕ Sair do foco</button>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<header class="top"><div class="in"><b class="logo">🎯 Simulados PMPE</b><span class="sp"></span><button id="syn" title="Sincronização" hidden></button><button id="fm" title="Diminuir fonte">A−</button><button id="fp" title="Aumentar fonte">A+</button><button id="thm" title="Tema claro/escuro">◐</button><button id="out" title="Sair">⎋<span class="lb"> Sair</span></button><button id="foc" title="Modo foco (F)">⛶<span class="lb"> Foco</span></button><nav id="nav"></nav></div></header>
+<main id="app"></main><button id="xf" hidden>✕ Sair do foco</button><div id="toast" role="status" hidden></div>
 <script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* =====================================================================
+   Simulados PMPE — arquivo único
+   Seções: 1 utilidades · 2 estado/mesclagem · 3 sincronização ·
+   4 leitura de PDF (inalterada) · 5 consultas · 6 repetição espaçada ·
+   7 telas · 8 eventos e início
+   Nenhuma alteração de SQL é necessária: tudo novo vai dentro do JSON
+   salvo por pmpe_save_estado (as chaves antigas ans/meta continuam iguais).
+   ===================================================================== */
+
+/* ---------- 1. utilidades ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
-let bank=new Map(),ans={},meta={},V={disc:null,filter:'all',i:0,q:'',tab:'q',focus:false,open:false,nt:false},store;
-try{const t=localStorage.getItem('th');if(t)document.documentElement.dataset.theme=t}catch(e){}
-function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('th',r.dataset.theme)}catch(e){}}
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(m)+':'+p(x)};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const br=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const sortPt=a=>a.sort((x,y)=>x.localeCompare(y,'pt'));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}},
+ json(k){try{return JSON.parse(this.get(k))}catch(e){return null}}};
+let toastT;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms)}
+{const t=LS.get('th');if(t)document.documentElement.dataset.theme=t}
+function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';LS.set('th',r.dataset.theme)}
+let fs=+LS.get('fs')||17;
+const setFs=n=>{fs=Math.max(13,Math.min(26,n));document.documentElement.style.setProperty('--fs',fs+'px');LS.set('fs',fs)};setFs(fs);
 
-/* ---------- Supabase + login por código fixo ---------- */
+/* ---------- 2. estado e mesclagem ---------- */
+const MAPS=['ans','meta','srs','decks','cards','sims'];
+const HIST_MAX=4000,SIMS_MAX=40,INT=[1,3,7,15,30];
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const rv=r=>r.u||r.t||0;
+function normalize(raw){
+ raw=isObj(raw)?raw:{};const s={v:2,hist:[],tomb:{},run:null,cfg:{pace:180,u:0}};
+ for(const k of MAPS){s[k]={};if(isObj(raw[k]))for(const[id,r]of Object.entries(raw[k]))if(isObj(r))s[k][id]={...r}}
+ for(const k of [...MAPS,'hist'])s.tomb[k]={...(isObj(raw.tomb?.[k])?raw.tomb[k]:{})};
+ if(Array.isArray(raw.hist))s.hist=raw.hist.filter(h=>Array.isArray(h)&&typeof h[0]==='string').map(h=>[...h]);
+ if(isObj(raw.run)&&Array.isArray(raw.run.ids))s.run=structuredClone(raw.run);
+ if(isObj(raw.cfg))Object.assign(s.cfg,raw.cfg);
+ s.cfg.pace=Number(s.cfg.pace)||180;
+ /* dados da versão antiga ({ans,meta}): cria o histórico a partir das respostas */
+ if(!raw.v)for(const[id,a]of Object.entries(s.ans))if(a.t)s.hist.push([id,a.t,a.ok?1:0,a.s||0,'T']);
+ return s}
+/* mescla registro a registro: vence o mais recente; "tomb" guarda o que foi apagado. Empate: vence A. */
+function merge(A,B){
+ const s=normalize({v:2});
+ for(const k of [...MAPS,'hist'])for(const T of [A.tomb[k],B.tomb[k]])for(const[id,t]of Object.entries(T||{}))s.tomb[k][id]=Math.max(t,s.tomb[k][id]||0);
+ for(const k of MAPS)for(const id of new Set([...Object.keys(A[k]),...Object.keys(B[k])])){
+  const x=A[k][id],y=B[k][id],r=!x?y:!y?x:rv(y)>rv(x)?y:x,dead=s.tomb[k][id];
+  if(dead!==undefined&&dead>=rv(r))continue;s[k][id]=r}
+ const H=new Map();for(const h of [...A.hist,...B.hist]){const dead=s.tomb.hist[h[0]];if(dead!==undefined&&dead>=(h[5]||h[1]))continue;H.set(h[0]+'|'+h[1],h)}
+ s.hist=[...H.values()].sort((a,b)=>a[1]-b[1]).slice(-HIST_MAX);
+ const run=!A.run?B.run:!B.run?A.run:(B.run.u||0)>(A.run.u||0)?B.run:A.run;
+ s.run=run&&!s.sims[run.id]&&!s.tomb.sims[run.id]?run:null;
+ s.cfg=(B.cfg.u||0)>(A.cfg.u||0)?B.cfg:A.cfg;
+ return s}
+/* coloca erros e marcadas "revisar" antigas na fila de revisão */
+function seed(){
+ const t=ymd();
+ for(const[id,a]of Object.entries(S.ans))if(!a.ok&&!S.srs[id]&&S.tomb.srs[id]===undefined)S.srs[id]={step:0,due:t,lapses:1,src:'err',u:a.t||1};
+ for(const[id,m]of Object.entries(S.meta))if(m.rev&&!S.srs[id]&&S.tomb.srs[id]===undefined)S.srs[id]={step:0,due:t,lapses:0,src:'rev',u:m.u||1}}
+function drop(map,id){delete S[map][id];S.tomb[map][id]=Date.now()}
+function setMeta(id,patch){S.meta[id]={...(S.meta[id]||{}),...patch,u:Date.now()};save()}
+
+/* ---------- 3. Supabase, fila offline e sincronização ---------- */
 const SB_URL='https://fzpfebjklshecoeevtra.supabase.co',SB_KEY='sb_publishable_ORHDh82qeSZSt3HG8AUxeQ_D7YD89yV';
-let CODE='';try{CODE=localStorage.getItem('pcode')||''}catch(e){}
-async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
- if(!r.ok){const t=await r.text();throw new Error(/codigo/i.test(t)?'codigo':'erro '+r.status)}const x=await r.text();return x?JSON.parse(x):null}
-async function initStore(){return{kind:'supabase',
- async load(){const d=await rpc('pmpe_load',{c:CODE}),a=(d.pdfs||[]).map(p=>({id:p.id,...p.data}));if(d.estado)a.push({id:'progresso',...d.estado});return a},
- async put(k,o){if(k==='progresso')await rpc('pmpe_save_estado',{c:CODE,d:o});else await rpc('pmpe_save_pdf',{c:CODE,pid:k,d:o})}}}
-function absorb(p){for(const q of p.qs||[])if(!bank.has(q.id))bank.set(q.id,{...q,disc:p.disc,tema:p.tema,src:p.name})}
+const K_STATE='pmpe_state2',K_BANK='pmpe_bank2';
+let CODE=LS.get('pcode')||'';
+let S=normalize({v:2}),bank=new Map(),PDFS=new Map(),bankVer=0;
+let NET={ready:false,dirty:false,queue:{},pulled:false,lastPull:0,busy:null,changes:0,state:'ok',localOk:true};
+async function rpc(fn,args){
+ const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+ try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ctl.signal});
+  if(!r.ok){const t=await r.text();throw new Error(/codigo/i.test(t)?'codigo':'erro '+r.status)}const x=await r.text();return x?JSON.parse(x):null}
+ finally{clearTimeout(to)}}
+const ch=()=>hash(CODE);
+let persistT,pushT;
+function persist(){clearTimeout(persistT);persistT=null;if(!NET.ready)return;
+ NET.localOk=LS.set(K_STATE,JSON.stringify({ch:ch(),S,dirty:NET.dirty,queue:NET.queue}));paintSync()}
+function save(){NET.dirty=true;NET.changes++;HS=null;clearTimeout(persistT);persistT=setTimeout(persist,200);clearTimeout(pushT);pushT=setTimeout(sync,900);paintSync()}
+function cacheBank(){LS.set(K_BANK,JSON.stringify({ch:ch(),pdfs:[...PDFS.values()]}))}
+function addPdf(p){PDFS.set(p.id,p);absorb(p)}
+function absorb(p){let novo=false;for(const q of p.qs||[]){const old=bank.get(q.id);if(!old)novo=true;
+ if(!old)bank.set(q.id,{...q,disc:p.disc,tema:p.tema,src:p.name,srcs:[p.name]});else if(!old.srcs.includes(p.name))old.srcs.push(p.name)}if(novo){invalidate();bankVer++}}
+async function pull(){
+ const d=await rpc('pmpe_load',{c:CODE});
+ for(const p of d.pdfs||[])addPdf({id:p.id,...p.data});
+ const remote=normalize(d.estado||{v:2});
+ S=NET.dirty?merge(S,remote):merge(remote,S);
+ seed();HS=null;NET.pulled=true;NET.lastPull=Date.now();cacheBank()}
+function sync(){
+ if(!NET.ready)return Promise.resolve();
+ if(NET.busy)return NET.busy;
+ let again=false;
+ NET.busy=(async()=>{try{
+   await null; /* garante que NET.busy já foi atribuído antes do finally */
+   NET.state='sync';paintSync();
+   if(!NET.pulled||(NET.dirty&&Date.now()-NET.lastPull>6e5)){await pull();softRender()}
+   for(const[pid,data]of Object.entries(NET.queue)){await rpc('pmpe_save_pdf',{c:CODE,pid,d:data});delete NET.queue[pid]}
+   if(NET.dirty){const v=NET.changes;await rpc('pmpe_save_estado',{c:CODE,d:S});if(v===NET.changes)NET.dirty=false;else again=true}
+   if(Object.keys(NET.queue).length)again=true;
+   NET.state='ok';persist()
+  }catch(e){NET.state=e.message==='codigo'?'codigo':'off';NET.pulled=false;persist();clearTimeout(pushT);if(NET.state==='off')pushT=setTimeout(sync,15000)}
+  finally{NET.busy=null;paintSync();if(again)pushT=setTimeout(sync,900)}})();
+ return NET.busy}
+const pending=()=>NET.dirty||Object.keys(NET.queue).length>0;
+function paintSync(){const b=$('#syn');b.hidden=!NET.ready;if(!NET.ready)return;
+ b.textContent=NET.state==='off'?(NET.localOk?'⚠ offline':'⚠ não salvo'):NET.state==='codigo'?'⚠ código':pending()?'⟳ salvando':'✓ salvo';
+ b.title=NET.state==='off'?(NET.localOk?'Sem conexão. Guardado neste aparelho; envio automático quando voltar.':'Sem conexão e o navegador não deixou guardar localmente. Não feche a página.'):'Sincronizar agora'}
 
-/* ---------- leitura do PDF ---------- */
+/* ---------- 4. leitura do PDF (igual à versão original, para os IDs das questões não mudarem) ---------- */
 async function readPdf(file){
  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,pages=[];
  for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
@@ -104,82 +220,454 @@ function parse(pages,fname){
   qs.push({id:hash(disc+stem.slice(0,160).toLowerCase().replace(/\W/g,'')),n:m.n,stem,ctx,alts,ans:gg.a,exp:gg.e,img:/tirinha|observe a (figura|imagem|tabela)/i.test(ctx+stem)})});
  return{disc,tema,qs,bad,name:fname}}
 
-/* ---------- interface ---------- */
-const TABS=[['q','Questões'],['idx','Índice'],['st','Estatísticas'],['imp','Importar']],LT='ABCDE';
-let t0=Date.now(),lastQ=null,LOGS=[],st,fs=17;
-try{fs=+localStorage.getItem('fs')||17}catch(e){}
-const setFs=n=>{fs=Math.max(13,Math.min(26,n));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};setFs(fs);
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function fl(q){const r=ans[q.id],m=meta[q.id]||{},f=V.filter;
- if(V.q&&!(q.stem+' '+q.alts.join(' ')).toLowerCase().includes(V.q))return false;
- return f==='all'||(f==='pend'?!r:f==='err'?r&&!r.ok:f==='star'?m.star:f==='rev'?m.rev:!!m.note)}
-const list=()=>[...bank.values()].filter(q=>(V.disc===null||q.disc===V.disc)&&fl(q));
-function saveAns(){clearTimeout(st);st=setTimeout(()=>store.put('progresso',{ans,meta}).catch(()=>{}),400)}
-function stats(L){let a=0,ok=0;for(const q of L){const r=ans[q.id];if(r){a++;if(r.ok)ok++}}return{a,ok,er:a-ok}}
-function filters(){const ds=[...new Set([...bank.values()].map(q=>q.disc))].sort((a,b)=>a.localeCompare(b,'pt')),o=[['all','Todas'],['pend','Não respondidas'],['err','Que errei'],['star','★ Favoritas'],['rev','⚑ Para revisar'],['note','✎ Com anotação']];
- return `<div class="filters"><select id="dsc"><option value="">Todas as disciplinas</option>${ds.map(d=>`<option ${V.disc===d?'selected':''}>${esc(d)}</option>`).join('')}</select><select id="flt">${o.map(([v,n])=>`<option value="${v}" ${V.filter===v?'selected':''}>${n}</option>`).join('')}</select><input id="sq" placeholder="Buscar…" value="${esc(V.q)}"></div>`}
-function bindF(){$('#dsc').onchange=e=>{V.disc=e.target.value||null;V.i=0;render()};$('#flt').onchange=e=>{V.filter=e.target.value;V.i=0;render()};$('#sq').onchange=e=>{V.q=e.target.value.trim().toLowerCase();V.i=0;render()}}
-function render(){const f=V.focus&&V.tab==='q';document.body.classList.toggle('focus',f);$('#xf').hidden=!f;
- $('#nav').innerHTML=TABS.map(([k,n])=>`<button class="tb ${V.tab===k?'sel':''}" data-t="${k}">${n}</button>`).join('');
- document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{V.tab=b.dataset.t;render()});
- ({q:rQ,idx:rIdx,st:rSt,imp:rImp})[V.tab]()}
-function answer(q,l){ans[q.id]={l,ok:l===q.ans,t:Date.now(),s:Math.round((Date.now()-t0)/1000)};saveAns();V.open=false;render()}
-function rQ(){const L=list(),A=$('#app');
- if(!L.length){A.innerHTML=filters()+'<div class="card mu">Nenhuma questão aqui. Use a aba <b>Importar</b> para subir PDFs ou ajuste os filtros.</div>';bindF();return}
- V.i=Math.min(V.i,L.length-1);const q=L[V.i],r=ans[q.id],m=meta[q.id]||{},S=stats(L);
- if(lastQ!==q.id){lastQ=q.id;t0=Date.now();V.open=false;V.nt=false}
- A.innerHTML=`<div class="crumb">Estudo › <b>${V.disc?esc(V.disc):'Todas as disciplinas'}</b><span class="sp"></span>⏱ <span id="tm">${fmt(Math.floor((Date.now()-t0)/1000))}</span></div>`+filters()+
- `<div class="card"><div class="head"><div><div class="qn">Questão ${V.i+1} de ${L.length} <small>(${S.a} resolvidas, <span class="g">${S.ok} acertos</span> e <span class="rd">${S.er} erros</span>)</small></div><div class="sub">Matéria: <u>${esc(q.disc)}</u></div>${q.tema?`<div class="sub">Assunto: <u>${esc(q.tema)}</u></div>`:''}</div>
- <div class="ic"><button id="st" class="${m.star?'on':''}" title="Favoritar">★</button><button id="rv" class="${m.rev?'on':''}" title="Revisar depois">⚑</button><button id="nb" class="${m.note?'on':''}" title="Anotação">✎</button></div></div>
- <div class="src">#${esc(q.id)} · ${esc(q.src||'')}</div>
- ${q.ctx?`<details class="ctxd"><summary>Texto associado</summary><div class="ctx">${esc(q.ctx)}</div></details>`:''}
- <p class="stem">${esc(q.stem)}</p>${q.img?'<div class="warn">Esta questão usa uma imagem do PDF (não importada). Confira no arquivo original.</div>':''}
- <div class="als">${q.alts.map((t,j)=>{const l=LT[j],cu=(m.cut||[]).includes(l);let c='';if(r){c='done';if(l===q.ans)c+=' ok';else if(l===r.l)c+=' er'}
-  return `<div class="al ${c} ${cu&&!r?'cut':''}" data-l="${l}"><span class="ci">${l}</span><span class="tx">${esc(t)}</span>${r?'':`<button class="sc" data-c="${l}" title="Cortar alternativa">✂</button>`}</div>`}).join('')}</div>
- ${r?`<div class="vd ${r.ok?'g':'rd'}"><span class="ico">${r.ok?'✔':'✖'}</span><span>${r.ok?'Você acertou! Parabéns!':'Você errou. Gabarito: letra '+q.ans+'.'} <a href="#" id="vr">${V.open?'Ocultar resolução':'Ver resolução'}</a></span></div>`:''}
+/* leitor de PDF carregado só quando for importar */
+let pdfLoading;
+function script(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('não consegui carregar o leitor de PDF (sem conexão?)'))};document.head.appendChild(s)})}
+const loadPdfJs=()=>pdfLoading||=(async()=>{const u='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await script(u+'pdf.min.js');await script(u+'pdf.worker.min.js')})().catch(e=>{pdfLoading=null;throw e});
+
+/* ---------- 5. consultas ---------- */
+const V={tab:'q',i:0,disc:null,tema:'',src:'',filter:'all',dif:'all',q:'',more:false,focus:false,open:false,nt:false,
+ ctx:null,queue:[],qkey:'',deckForm:null,deckPick:false,cardForm:null,cardEdit:null,fc:null,report:null,simForm:null};
+const LT='ABCDE';
+let HS=null;
+function hstats(){if(HS)return HS;HS=new Map();for(const[id,,ok,s]of S.hist){let o=HS.get(id);if(!o)HS.set(id,o={n:0,ok:0,s:0});o.n++;o.ok+=ok;o.s+=s||0}return HS}
+const STATUS=[['all','Todas'],['pend','Não respondidas'],['err','Que errei'],['ok','Que acertei'],['star','★ Favoritas'],['rev','⚑ Para revisar'],['note','✎ Com anotação'],['due','🔁 Revisão vencida']];
+const DIFS=[['all','Qualquer dificuldade/tempo'],['new','Nunca tentadas'],['hard','Difíceis (acerto ≤ 50%)'],['slow','Lentas (acima da meta)'],['trap','Armadilhas (lentas e erradas)']];
+const isDue=id=>{const e=S.srs[id];return !!e&&!e.done&&e.due<=ymd()};
+function byStatus(q,f){const r=S.ans[q.id],m=S.meta[q.id]||{};
+ return f==='all'||(f==='pend'?!r:f==='err'?!!r&&!r.ok:f==='ok'?!!r&&r.ok:f==='star'?!!m.star:f==='rev'?!!m.rev:f==='due'?isDue(q.id):!!m.note)}
+function byDif(q,f){if(f==='all')return true;const h=hstats().get(q.id);if(f==='new')return !h;if(!h)return false;
+ const slow=h.s/h.n>S.cfg.pace,wrong=S.ans[q.id]?!S.ans[q.id].ok:h.ok<h.n;return f==='hard'?h.ok/h.n<=.5:f==='slow'?slow:slow&&wrong}
+function byText(q,t){if(!t)return true;q._n??=norm([q.stem,...q.alts,q.exp].join(' '));const n=norm(t),m=S.meta[q.id]?.note;return q._n.includes(n)||(!!m&&norm(m).includes(n))}
+/* f = {discs,temas,srcs,status,dif,text} */
+function match(q,f){return (!f.discs?.length||f.discs.includes(q.disc))&&(!f.temas?.length||f.temas.includes(q.tema))&&(!f.srcs?.length||q.srcs.some(x=>f.srcs.includes(x)))
+ &&byStatus(q,f.status||'all')&&byDif(q,f.dif||'all')&&byText(q,f.text)}
+const all=()=>[...bank.values()];
+const uniq=(k,L=all())=>sortPt([...new Set(L.flatMap(q=>k==='srcs'?q.srcs:[q[k]]).filter(Boolean))]);
+function deckIds(d){let out=[];
+ if(d.filter){out=all().filter(q=>match(q,d.filter)).map(q=>q.id);const n=+d.filter.limit;if(n>0&&out.length>n)out=out.map(id=>[hash(d.id+id),id]).sort().slice(0,n).map(x=>x[1])}
+ return [...new Set([...out,...(d.ids||[]).filter(id=>bank.has(id))])]}
+const decks=()=>Object.values(S.decks).sort((a,b)=>String(a.name).localeCompare(String(b.name),'pt'));
+function queue(){
+ const key=JSON.stringify([V.ctx?.sid,V.disc,V.tema,V.src,V.filter,V.dif,V.q,bankVer]);
+ if(key!==V.qkey){V.qkey=key;const base=V.ctx?V.ctx.ids.map(id=>bank.get(id)).filter(Boolean):all();
+  const f={discs:V.disc?[V.disc]:[],temas:V.tema?[V.tema]:[],srcs:V.src?[V.src]:[],status:V.filter,dif:V.dif,text:V.q};
+  V.queue=base.filter(q=>match(q,f)).map(q=>q.id);if(V.keep){const k=V.queue.indexOf(V.keep);if(k>=0)V.i=k;V.keep=null}}
+ return V.queue.map(id=>bank.get(id)).filter(Boolean)}
+function invalidate(){V.keep=V.queue[V.i];V.qkey=''}
+function rec(q){const c=V.ctx;if(c?.picks){const p=c.picks[q.id];return p?{l:p,ok:p===q.ans}:{l:null,ok:false,blank:true}}return c?.fresh?c.got[q.id]:S.ans[q.id]}
+function stats(L){let a=0,ok=0;for(const q of L){const r=rec(q);if(r&&!r.blank){a++;if(r.ok)ok++}}return{a,ok,er:a-ok}}
+function groups(){const m=new Map();for(const[id,,ok,s]of S.hist){const q=bank.get(id);if(!q)continue;const k=q.disc+'\u0001'+(q.tema||'');let o=m.get(k);
+  if(!o)m.set(k,o={disc:q.disc,tema:q.tema||'(sem assunto)',raw:q.tema||'',n:0,ok:0,s:0});o.n++;o.ok+=ok;o.s+=s||0}
+ return [...m.values()]}
+const traps=()=>all().filter(q=>byDif(q,'trap')).sort((a,b)=>{const h=hstats(),x=h.get(a.id),y=h.get(b.id);return y.s/y.n-x.s/x.n});
+
+/* ---------- 6. respostas e repetição espaçada ---------- */
+function schedule(id,ok){const e=S.srs[id],now=Date.now();
+ if(!ok){S.srs[id]={step:0,due:addDays(INT[0]),lapses:(e?.lapses||0)+1,src:'err',u:now};return}
+ if(!e||e.done||e.due>ymd())return;
+ advance(id)}
+function advance(id){const e=S.srs[id];if(!e)return;const step=e.step+1;
+ S.srs[id]=step>=INT.length?{...e,step,done:true,u:Date.now()}:{...e,step,done:false,due:addDays(INT[step]),u:Date.now()}}
+function reinforce(id){const e=S.srs[id];S.srs[id]={step:0,due:addDays(INT[0]),lapses:(e?.lapses||0)+1,src:'err',u:Date.now()}}
+function record(q,l,secs,mode){const t=Date.now(),ok=l===q.ans,s=Math.min(3600,Math.max(0,Math.round(secs)));
+ S.ans[q.id]={l,ok,t,s,u:t};S.hist.push([q.id,t,ok?1:0,s,mode]);if(S.hist.length>HIST_MAX)S.hist.splice(0,S.hist.length-HIST_MAX);schedule(q.id,ok);return{l,ok}}
+
+/* ---------- 7. telas ---------- */
+const TABS=[['q','Questões'],['idx','Índice'],['dk','Cadernos'],['sim','Simulado'],['rev','Revisão'],['st','Estatísticas'],['imp','Importar']];
+let t0=Date.now(),lastQ=null,LOGS=[];
+const opt=(v,n,cur)=>`<option value="${esc(v)}" ${String(cur)===String(v)?'selected':''}>${esc(n)}</option>`;
+const btn=(act,label,attr='')=>`<button data-act="${act}" ${attr}>${label}</button>`;
+const checks=(name,title,list,sel=[])=>`<div><div class="chkt">${title} <span>(nada marcado = todos)</span></div><div class="chk" data-group="${name}">${list.map(v=>`<label><input type="checkbox" name="${name}" value="${esc(v)}" ${sel.includes(v)?'checked':''}> <span>${esc(v)}</span></label>`).join('')||'<span class="mu">—</span>'}</div></div>`;
+const picked=name=>$$(`input[name="${name}"]:checked`).map(i=>i.value);
+
+function filters(){
+ const L=all(),pool=V.disc?L.filter(q=>q.disc===V.disc):L,extra=V.more||V.tema||V.src||V.dif!=='all';
+ return `<div class="filters"><select data-chg="disc" aria-label="Disciplina"><option value="">Todas as disciplinas</option>${uniq('disc').map(d=>opt(d,d,V.disc)).join('')}</select><select data-chg="filter" aria-label="Status">${STATUS.map(([v,n])=>opt(v,n,V.filter)).join('')}</select><input data-chg="q" type="search" placeholder="Buscar…" aria-label="Buscar" value="${esc(V.q)}">${btn('more',extra?'Menos filtros':'Mais filtros')}
+ ${extra?`<select data-chg="tema" aria-label="Assunto"><option value="">Todos os assuntos</option>${uniq('tema',pool).map(d=>opt(d,d,V.tema)).join('')}</select><select data-chg="dif" aria-label="Dificuldade">${DIFS.map(([v,n])=>opt(v,n,V.dif)).join('')}</select><select data-chg="src" aria-label="PDF de origem"><option value="">Todos os PDFs</option>${uniq('srcs',pool).map(d=>opt(d,d,V.src)).join('')}</select>`:''}</div>`}
+
+function render(){
+ const inSim=V.tab==='sim'&&S.run,f=V.focus&&(V.tab==='q'||inSim);
+ document.body.classList.toggle('focus',!!f);$('#xf').hidden=!f;
+ $('#nav').innerHTML=TABS.map(([k,n])=>{const due=k==='rev'?all().filter(q=>isDue(q.id)).length:0;
+  return `<button class="tb ${V.tab===k?'sel':''}" data-t="${k}">${n}${due?' ('+due+')':''}${k==='sim'&&S.run?' ●':''}</button>`}).join('');
+ ({q:rQ,idx:rIdx,dk:rDecks,sim:rSim,rev:rReview,st:rSt,imp:rImp})[V.tab]();paintSync()}
+/* re-renderiza após sincronizar sem atrapalhar quem está digitando */
+function softRender(){if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)||V.deckForm||V.cardForm||V.cardEdit||V.deckPick||(V.tab==='sim'&&!S.run&&!V.report))return;render()}
+function go(tab){V.tab=tab;V.deckForm=V.cardForm=V.cardEdit=null;V.deckPick=false;render();scrollTo(0,0)}
+
+/* ----- questões (treino, sessões e revisão de simulado) ----- */
+function altsHtml(q,r,cut,picked){return `<div class="als">${q.alts.map((t,j)=>{const l=LT[j],cu=cut.includes(l);let c='';
+ if(r){c='done';if(l===q.ans)c+=' ok';else if(l===r.l)c+=' er'}else{if(picked===l)c='pick';else if(cu)c='cut'}
+ return `<div class="al ${c}" data-l="${l}" data-act="alt" role="button" tabindex="0"><span class="ci">${l}</span><span class="tx">${esc(t)}</span>${r?'':`<button class="sc" data-act="cut" data-c="${l}" title="Cortar alternativa">✂</button>`}</div>`}).join('')}</div>`}
+const bodyHtml=q=>`${q.ctx?`<details class="ctxd"><summary>Texto associado</summary><div class="ctx">${esc(q.ctx)}</div></details>`:''}
+ <p class="stem">${esc(q.stem)}</p>${q.img?'<div class="warn">Esta questão usa uma imagem do PDF (não importada). Confira no arquivo original.</div>':''}`;
+function rQ(){
+ const L=queue(),A=$('#app'),c=V.ctx,hideF=c&&(c.fresh||c.picks);
+ const bar=(S.run?`<div class="note extra">Simulado em andamento. ${btn('goSim','Voltar ao simulado')}</div>`:'')+
+  `<div class="crumb">Estudo › <b>${c?esc(c.label):V.disc?esc(V.disc):'Todas as disciplinas'}</b>${c?btn('exitCtx','✕ Sair'):''}<span class="sp"></span>${c?.picks?'':`⏱ <span id="tm">${fmt((Date.now()-t0)/1000)}</span>`}</div>`+(hideF?'':filters());
+ if(!L.length){A.innerHTML=bar+`<div class="card mu">Nenhuma questão aqui. ${bank.size?'Ajuste os filtros'+(c?' ou saia da sessão':'')+'.':'Use a aba <b>Importar</b> para subir PDFs.'}</div>`;return}
+ V.i=Math.max(0,Math.min(V.i,L.length-1));const q=L[V.i];
+ if(lastQ!==q.id){lastQ=q.id;t0=Date.now();V.open=!!c?.picks;V.nt=false;V.deckPick=false;V.cardForm=null}
+ const r=rec(q),m=S.meta[q.id]||{},T=stats(L),h=hstats().get(q.id),e=S.srs[q.id];
+ let verdict='';
+ if(r)verdict=`<div class="vd ${r.ok?'g':'rd'}"><span class="ico">${r.ok?'✔':'✖'}</span><span>${r.blank?'Em branco. Gabarito: letra '+esc(q.ans)+'.':r.ok?'Você acertou! Parabéns!':'Você errou. Gabarito: letra '+esc(q.ans)+'.'} <a href="#" id="vr" data-act="res">${V.open?'Ocultar resolução':'Ver resolução'}</a></span></div>`;
+ let srsBox='';
+ if(r&&c?.kind==='srs'&&e){const used=c.adj[q.id];
+  srsBox=`<div class="row extra"><span class="mu">${e.done?'Ciclo de revisão concluído.':'Próxima revisão: '+br(e.due)}</span>${r.ok?btn('adv','⏩ Acertou na revisão: adiantar',used||e.done?'disabled':''):btn('reinf','🔁 Errou de novo: reforçar',used?'disabled':'')}${r.ok?btn('reinf','Foi no chute: reforçar',used?'disabled':''):''}</div>`}
+ A.innerHTML=bar+
+ `<div class="card"><div class="head"><div><div class="qn">Questão ${V.i+1} de ${L.length} <small>(${T.a} resolvidas, <span class="g">${T.ok} acertos</span> e <span class="rd">${T.er} erros</span>)</small></div><div class="sub">Matéria: <u>${esc(q.disc)}</u></div>${q.tema?`<div class="sub">Assunto: <u>${esc(q.tema)}</u></div>`:''}</div>
+ <div class="ic">${btn('star','★',`class="${m.star?'on':''}" title="Favoritar"`)}${btn('rv','⚑',`class="${m.rev?'on':''}" title="Revisar depois"`)}${btn('nb','✎',`class="${m.note?'on':''}" title="Anotação"`)}</div></div>
+ <div class="src">#${esc(q.id)} · ${esc(q.src||'')}</div>${bodyHtml(q)}
+ ${altsHtml(q,r,m.cut||[])}${verdict}
  ${r&&V.open?`<div class="exp">${esc(q.exp)}</div>`:''}
- ${(V.nt||m.note)?`<textarea id="nt" rows="3" placeholder="Seu comentário ou anotação sobre esta questão…">${esc(m.note||'')}</textarea>`:''}
- <div class="toolbar"><button id="b0" title="Primeira">⏮</button><button id="b1" title="Última">⏭</button><button id="bs" title="Questão aleatória">🔀</button><input id="go" type="number" min="1" max="${L.length}" placeholder="nº" title="Ir para a questão"> ${r?'<button id="rf">↻ Refazer</button>':''}</div>
- <div class="nav"><button id="pv" ${V.i?'':'disabled'}>← Anterior</button><button id="nx" class="p" ${V.i<L.length-1?'':'disabled'}>Próxima →</button></div>
- <div class="short">Atalhos: A–E responde · ← → navega · R resolução · F foco · Esc sai do foco</div></div>`;
- bindF();const mm=()=>meta[q.id]??={},go=n=>{V.i=n;render()};
- A.querySelectorAll('.al').forEach(d=>d.onclick=e=>{if(r||e.target.closest('.sc'))return;answer(q,d.dataset.l)});
- A.querySelectorAll('.sc').forEach(b=>b.onclick=()=>{const o=mm(),c=o.cut=o.cut||[],k=c.indexOf(b.dataset.c);k<0?c.push(b.dataset.c):c.splice(k,1);saveAns();render()});
- $('#st').onclick=()=>{const o=mm();o.star=!o.star;saveAns();render()};
- $('#rv').onclick=()=>{const o=mm();o.rev=!o.rev;saveAns();render()};
- $('#nb').onclick=()=>{V.nt=!V.nt;render();$('#nt')?.focus()};
- if($('#nt'))$('#nt').oninput=e=>{mm().note=e.target.value;saveAns()};
- if($('#vr'))$('#vr').onclick=e=>{e.preventDefault();V.open=!V.open;render()};
- if($('#rf'))$('#rf').onclick=()=>{delete ans[q.id];saveAns();t0=Date.now();render()};
- $('#b0').onclick=()=>go(0);$('#b1').onclick=()=>go(L.length-1);$('#bs').onclick=()=>go(Math.floor(Math.random()*L.length));
- $('#go').onchange=e=>{const n=+e.target.value;if(n>=1&&n<=L.length)go(n-1)};
- $('#pv').onclick=()=>go(V.i-1);$('#nx').onclick=()=>go(V.i+1)}
-function rIdx(){const L=list();$('#app').innerHTML=filters()+`<div class="card"><div class="qn">Índice <small>(${L.length} questões · <span class="g">verde = acerto</span>, <span class="rd">vermelho = erro</span>)</small></div><div class="grid">${L.map((q,i)=>{const r=ans[q.id];return `<button class="gb ${r?(r.ok?'ok':'er'):''}" data-i="${i}" title="${esc(q.disc)}">${i+1}</button>`}).join('')}</div></div>`;
- bindF();document.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{V.i=+b.dataset.i;V.tab='q';render()})}
-function rSt(){const m={};for(const q of bank.values()){const o=m[q.disc]??={t:0,a:0,ok:0,s:0},r=ans[q.id];o.t++;if(r){o.a++;o.s+=r.s||0;if(r.ok)o.ok++}}
- const ns=Object.keys(m).sort((a,b)=>a.localeCompare(b,'pt')),T=ns.reduce((x,n)=>({t:x.t+m[n].t,a:x.a+m[n].a,ok:x.ok+m[n].ok}),{t:0,a:0,ok:0});
- $('#app').innerHTML=`<div class="card"><div class="qn">Estatísticas</div><p>${T.t} questões · ${T.a} resolvidas · <span class="g">${T.ok} acertos</span> · <span class="rd">${T.a-T.ok} erros</span> · ${T.a?Math.round(T.ok/T.a*100):0}% de aproveitamento</p>`+
- ns.map(n=>{const o=m[n];return `<div class="srow"><b>${esc(n)}</b> <span class="mu">${o.a}/${o.t} resolvidas · ${o.a?Math.round(o.ok/o.a*100):0}% de acerto${o.a?' · '+fmt(Math.round(o.s/o.a))+' por questão':''}</span><div class="bar"><i style="width:${o.a/o.t*100}%"></i></div></div>`}).join('')+'</div>'}
-function rImp(){$('#app').innerHTML=`<div class="card"><div class="qn">Importar PDFs</div><div class="drop" id="drop">Arraste os PDFs aqui<br><span class="mu">ou toque para escolher (vários de uma vez)</span><input type="file" id="file" accept="application/pdf" multiple hidden></div><div id="log" class="mu">${LOGS.map(esc).join('<br>')}</div><p class="mu">Questões repetidas não duplicam e o que você já respondeu continua marcado. ${store.kind==='local'?'Salvando só neste navegador.':'Salvo na sua conta.'}</p></div>`;
- const dz=$('#drop'),fi=$('#file');dz.onclick=()=>fi.click();fi.onchange=()=>{importFiles([...fi.files]);fi.value=''};
- dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+ ${r&&h?`<div class="sub">Seu histórico nesta questão: ${h.n} tentativa(s) · ${pct(h.ok,h.n)}% de acerto · média ${fmt(h.s/h.n)} (meta ${fmt(S.cfg.pace)})${e&&!e.done?' · revisão em '+br(e.due):''}</div>`:''}
+ ${srsBox}
+ ${(V.nt||m.note)?`<textarea id="nt" data-inp="note" rows="3" placeholder="Seu comentário ou anotação sobre esta questão…">${esc(m.note||'')}</textarea>`:''}
+ <div class="toolbar">${btn('first','⏮','title="Primeira"')}${btn('last','⏭','title="Última"')}${btn('rand','🔀','title="Questão aleatória"')}<input id="go" data-chg="goto" type="number" min="1" max="${L.length}" placeholder="nº" title="Ir para a questão">${r&&!c?.picks?btn('redo','↻ Refazer'):''}${btn('pickDeck','＋ Caderno')}${btn('newCard','＋ Flashcard')}</div>
+ ${V.deckPick?deckPicker(q.id):''}${V.cardForm?cardFormHtml(V.cardForm):''}
+ <div class="nav">${btn('prev','← Anterior',`id="pv" ${V.i?'':'disabled'}`)}${btn('next','Próxima →',`id="nx" class="p" ${V.i<L.length-1?'':'disabled'}`)}</div>
+ <div class="short">Atalhos: A–E responde · ← → navega · R resolução · F foco · Esc sai do foco</div></div>`}
+const curQ=()=>bank.get(V.tab==='sim'&&S.run?S.run.ids[S.run.cur]:V.queue[V.i]);
+const deckPicker=id=>`<div class="card form extra" style="margin-top:10px"><div class="chkt">Cadernos desta questão (adição avulsa)</div>${decks().map(d=>`<label class="f"><input type="checkbox" data-chg="inDeck" data-id="${esc(d.id)}" ${(d.ids||[]).includes(id)?'checked':''}> ${esc(d.name)}</label>`).join('')}<div class="row"><input id="nd" placeholder="Nome do novo caderno">${btn('quickDeck','Criar e adicionar')}${btn('closePick','Fechar')}</div></div>`;
+const cardFormHtml=c=>`<div class="card extra" style="margin-top:10px"><div class="chkt">Flashcard (selecione um trecho da resolução antes de clicar em ＋ Flashcard para usá-lo no verso)</div><textarea id="cf" rows="3" placeholder="Frente">${esc(c.f)}</textarea><textarea id="cb" rows="3" placeholder="Verso">${esc(c.b)}</textarea><div class="row">${btn('saveCard','Salvar cartão','class="p"')}${btn('cancelCard','Cancelar')}</div></div>`;
+function startSession(label,ids,extra={}){
+ ids=ids.filter(id=>bank.has(id));if(!ids.length)return toast('Não há questões nesta seleção.');
+ Object.assign(V,{ctx:{label,ids,sid:uid(),got:{},adj:{},...extra},disc:null,tema:'',src:'',filter:'all',dif:'all',q:'',i:0});lastQ=null;go('q')}
+function endSession(){V.ctx=null;V.i=0;lastQ=null}
+
+/* ----- índice ----- */
+function rIdx(){const L=queue(),c=V.ctx;
+ $('#app').innerHTML=(c?`<div class="crumb">Sessão › <b>${esc(c.label)}</b>${btn('exitCtx','✕ Sair')}</div>`:'')+(c&&(c.fresh||c.picks)?'':filters())+
+ `<div class="card"><div class="qn">Índice <small>(${L.length} questões · <span class="g">verde = acerto</span>, <span class="rd">vermelho = erro</span>)</small></div><div class="grid">${L.map((q,i)=>{const r=rec(q);return `<button class="gb ${r&&!r.blank?(r.ok?'ok':'er'):''}" data-act="open" data-i="${i}" title="${esc(q.disc)}">${i+1}</button>`}).join('')}</div></div>`}
+
+/* ----- cadernos ----- */
+function deckSummary(ids){let a=0,ok=0;for(const id of ids){const r=S.ans[id];if(r){a++;if(r.ok)ok++}}return `${ids.length} questões · ${a} resolvidas · ${pct(ok,a)}% de acerto`}
+function rDecks(){
+ if(V.deckForm)return rDeckForm();
+ const errs=all().filter(q=>byStatus(q,'err')).map(q=>q.id),due=all().filter(q=>isDue(q.id)).map(q=>q.id);
+ $('#app').innerHTML=`<div class="card"><div class="head"><div class="qn">Cadernos</div>${btn('newDeck','＋ Novo caderno','class="p"')}</div>
+ <div class="item"><div><b>Caderno automático: erros</b><div class="mu">${deckSummary(errs)}</div></div><div class="row">${btn('allErr','Refazer erros')}</div></div>
+ <div class="item"><div><b>Caderno automático: revisão de hoje</b><div class="mu">${due.length} questões vencidas</div></div><div class="row">${btn('srs','Revisar')}</div></div>
+ ${decks().map(d=>{const ids=deckIds(d);return `<div class="item" data-id="${esc(d.id)}"><div><b>${esc(d.name)}</b><div class="mu">${deckSummary(ids)}${d.filter?' · atualiza pelos filtros':''}${d.ids?.length?' · '+d.ids.length+' avulsa(s)':''}</div></div>
+  <div class="row">${btn('dkTrain','Treinar','class="p"')}${btn('dkFresh','Refazer do zero')}${btn('dkSim','Simulado')}${btn('dkEdit','Editar')}${btn('dkReset','Zerar')}${btn('dkDel','Excluir','class="danger"')}</div></div>`}).join('')||'<p class="mu">Você ainda não criou cadernos. Ex.: "Revisão erros Legislação" (filtro: Que errei) ou "Reta final".</p>'}</div>`}
+function editDeck(d){const f=d?.filter||{};V.deckForm={id:d?.id||null,name:d?.name||'',useFilter:d?!!d.filter:true,discs:f.discs||[],temas:f.temas||[],srcs:f.srcs||[],status:f.status||'all',dif:f.dif||'all',text:f.text||'',limit:f.limit||'',ids:[...(d?.ids||[])]};render();scrollTo(0,0)}
+function readDeckForm(){const F=V.deckForm;Object.assign(F,{name:$('#dn').value,useFilter:$('#duf').checked,discs:picked('discs'),temas:picked('temas'),srcs:picked('srcs'),status:$('#dst').value,dif:$('#ddf').value,text:$('#dtx').value.trim(),limit:$('#dlm').value});return F}
+const formDeck=F=>({id:F.id||'novo',name:F.name,ids:F.ids,filter:F.useFilter?{discs:F.discs,temas:F.temas,srcs:F.srcs,status:F.status,dif:F.dif,text:F.text,limit:+F.limit||0}:null});
+function rDeckForm(){const F=V.deckForm,pool=F.discs.length?all().filter(q=>F.discs.includes(q.disc)):all();
+ $('#app').innerHTML=`<div class="card form" data-form="deck"><div class="qn">${F.id?'Editar':'Novo'} caderno</div>
+ <label class="f">Nome<input id="dn" value="${esc(F.name)}" maxlength="80"></label>
+ <label class="f"><input type="checkbox" id="duf" ${F.useFilter?'checked':''}> Preencher automaticamente pelos filtros abaixo (desmarcado = só questões avulsas)</label>
+ <div class="cols">${checks('discs','Disciplinas',uniq('disc'),F.discs)}<div id="temaBox">${checks('temas','Assuntos',uniq('tema',pool),F.temas)}</div>${checks('srcs','PDFs / origem',uniq('srcs',pool),F.srcs)}</div>
+ <div class="cols"><label class="f">Status<select id="dst">${STATUS.map(([v,n])=>opt(v,n,F.status)).join('')}</select></label><label class="f">Dificuldade / tempo<select id="ddf">${DIFS.map(([v,n])=>opt(v,n,F.dif)).join('')}</select></label><label class="f">Texto (ex.: nome da banca)<input id="dtx" value="${esc(F.text)}"></label><label class="f">Máximo de questões<input id="dlm" type="number" min="1" value="${esc(F.limit)}" placeholder="sem limite"></label></div>
+ ${F.ids.length?`<p class="mu">${F.ids.length} questão(ões) avulsa(s). ${btn('clearManual','Remover avulsas')}</p>`:''}
+ <p class="mu" id="dcount">${deckIds(formDeck(F)).length} questões neste caderno agora.</p>
+ <div class="row">${btn('saveDeck','Salvar caderno','class="p"')}${btn('cancelDeck','Cancelar')}</div></div>`}
+
+/* ----- simulado ----- */
+const remaining=()=>{const R=S.run;return R.since?R.left-(Date.now()-R.since)/1000:R.left};
+function simDefaults(over={}){return{name:'',source:'all',discs:[],temas:[],srcs:[],qty:30,min:90,order:'disc',only:'all',...over}}
+function simPool(F){let L=F.source==='all'?all():S.decks[F.source]?deckIds(S.decks[F.source]).map(id=>bank.get(id)):[];
+ return L.filter(q=>match(q,{discs:F.discs,temas:F.temas,srcs:F.srcs,status:F.only}))}
+function readSimForm(){return Object.assign(V.simForm,{name:$('#sn').value.trim(),source:$('#ss').value,discs:picked('discs'),temas:picked('temas'),srcs:picked('srcs'),qty:$('#sqt').value,min:$('#smn').value,order:$('#sor').value,only:$('#sol').value})}
+function startSim(){
+ const F=readSimForm(),qty=Math.floor(+F.qty),min=+F.min;
+ if(!(qty>0)||!(min>0))return toast('Informe quantidade e tempo maiores que zero.');
+ let L=shuffle(simPool(F)).slice(0,qty);if(!L.length)return toast('Nenhuma questão com essa configuração.');
+ if(F.order==='disc')L.sort((a,b)=>a.disc.localeCompare(b.disc,'pt'));
+ S.run={id:uid(),name:F.name||'Simulado '+br(ymd()),ids:L.map(q=>q.id),picks:{},times:{},flags:{},cut:{},cur:0,total:Math.round(min*60),left:Math.round(min*60),since:Date.now(),warned:0,u:Date.now()};
+ V.simForm=null;V.report=null;tickLast=Date.now();save();go('sim')}
+function touchRun(){S.run.u=Date.now();save()}
+function pauseSim(){const R=S.run;if(R.since){R.left=remaining();R.since=null}else{R.since=Date.now();tickLast=Date.now()}touchRun();render()}
+function finishSim(auto){
+ const R=S.run;if(!R)return;
+ if(!auto){const blank=R.ids.filter(id=>bank.has(id)&&!R.picks[id]).length;if(!confirm(blank?`Há ${blank} questão(ões) em branco. Entregar mesmo assim?`:'Entregar o simulado?'))return}
+ const rem=Math.max(0,remaining()),res={},ids=R.ids.filter(id=>bank.has(id));
+ for(const id of ids){const q=bank.get(id),p=R.picks[id]||'',s=Math.round(R.times[id]||0);res[id]=[p,p&&p===q.ans?1:0,s,q.disc,q.tema||''];if(p)record(q,p,s,'S')}
+ S.sims[R.id]={id:R.id,name:R.name,t:Date.now(),total:R.total,used:Math.round(R.total-rem),ids,res,u:Date.now()};
+ Object.values(S.sims).sort((a,b)=>b.t-a.t).slice(SIMS_MAX).forEach(x=>drop('sims',x.id));
+ V.report=R.id;S.run=null;invalidate();save();if(auto)toast('Tempo esgotado: simulado entregue.',6000);go('sim')}
+const simScore=m=>{const v=Object.values(m.res||{});return{n:v.length,ok:v.filter(x=>x[1]).length,blank:v.filter(x=>!x[0]).length,answered:v.filter(x=>x[0])}};
+function rSim(){
+ if(S.run)return rRun();
+ if(V.report&&S.sims[V.report])return rReport(S.sims[V.report]);
+ const F=V.simForm||=simDefaults(),past=Object.values(S.sims).sort((a,b)=>b.t-a.t),pool=F.discs.length?all().filter(q=>F.discs.includes(q.disc)):all();
+ $('#app').innerHTML=`<div class="card form" data-form="sim"><div class="qn">Novo simulado cronometrado</div><p class="mu">Sem gabarito durante a prova. O cronômetro continua se você fechar a página; use Pausar para parar.</p>
+ <div class="cols"><label class="f">Nome<input id="sn" value="${esc(F.name)}" placeholder="opcional"></label><label class="f">Fonte<select id="ss">${opt('all','Todo o banco',F.source)}${decks().map(d=>opt(d.id,'Caderno: '+d.name,F.source)).join('')}</select></label>
+ <label class="f">Quantidade de questões<input id="sqt" type="number" min="1" value="${esc(F.qty)}"></label><label class="f">Tempo total (minutos)<input id="smn" type="number" min="1" value="${esc(F.min)}"></label>
+ <label class="f">Quais questões<select id="sol">${[['all','Todas'],['pend','Só não respondidas'],['err','Só as que errei']].map(([v,n])=>opt(v,n,F.only)).join('')}</select></label><label class="f">Ordem<select id="sor">${opt('disc','Agrupadas por disciplina',F.order)}${opt('rand','Totalmente aleatória',F.order)}</select></label></div>
+ <div class="cols">${checks('discs','Disciplinas',uniq('disc'),F.discs)}<div id="temaBox">${checks('temas','Assuntos',uniq('tema',pool),F.temas)}</div>${checks('srcs','PDFs / origem',uniq('srcs',pool),F.srcs)}</div>
+ <p class="mu" id="scount">${simPool(F).length} questões disponíveis.</p><div class="row">${btn('startSim','▶ Começar simulado','class="p"')}</div></div>
+ <div class="card"><div class="qn">Simulados anteriores</div>${past.map(m=>{const s=simScore(m);return `<div class="item" data-id="${esc(m.id)}"><div><b>${esc(m.name)}</b><div class="mu">${new Date(m.t).toLocaleDateString('pt-BR')} · ${s.ok}/${s.n} (${pct(s.ok,s.n)}%) · ${fmt(m.used)}</div></div><div class="row">${btn('simOpen','Relatório')}${btn('simDel','Excluir','class="danger"')}</div></div>`}).join('')||'<p class="mu">Nenhum simulado entregue ainda.</p>'}</div>`}
+function rRun(){
+ const R=S.run,paused=!R.since,id=R.ids[R.cur],q=bank.get(id),done=R.ids.filter(x=>R.picks[x]).length;
+ const head=`<div class="simbar"><span class="clock" id="clk">${fmt(remaining())}</span><span class="mu">${done}/${R.ids.length} marcadas</span><span class="sp"></span>${btn('pause',paused?'▶ Retomar':'⏸ Pausar')}${btn('finish','Entregar','class="p"')}${btn('abort','Descartar','class="danger extra"')}</div>`;
+ if(paused){$('#app').innerHTML=head+'<div class="card"><div class="qn">Simulado pausado</div><p class="mu">As questões ficam ocultas até você retomar.</p></div>';return}
+ $('#app').innerHTML=head+`<div class="card"><div class="head"><div><div class="qn">Questão ${R.cur+1} de ${R.ids.length}</div><div class="sub">${q?'Matéria: <u>'+esc(q.disc)+'</u>':''}</div></div><div class="ic">${btn('flag','⚑',`class="${R.flags[id]?'on':''}" title="Marcar para voltar (M)"`)}</div></div>
+ ${q?bodyHtml(q)+altsHtml(q,null,R.cut[id]||[],R.picks[id]):'<p class="mu">Esta questão não está mais no banco.</p>'}
+ <div class="nav">${btn('sprev','← Anterior',`id="pv" ${R.cur?'':'disabled'}`)}${btn('snext','Próxima →',`id="nx" class="p" ${R.cur<R.ids.length-1?'':'disabled'}`)}</div>
+ <div class="short">Atalhos: A–E marca · ← → navega · M marcar para voltar · P pausa · F foco</div></div>
+ <div class="card extra"><div class="chkt">Cartão-resposta (barra amarela = marcada para voltar)</div><div class="grid">${R.ids.map((x,i)=>`<button class="gb ${R.picks[x]?'ans':''} ${i===R.cur?'cur':''} ${R.flags[x]?'flag':''}" data-act="sgo" data-i="${i}">${i+1} ${esc(R.picks[x]||'–')}</button>`).join('')}</div></div>`}
+const TIME_BINS=[[30,'até 30s'],[60,'30–60s'],[120,'1–2min'],[180,'2–3min'],[300,'3–5min'],[1e9,'+5min']];
+function chartHtml(items,max){return `<div class="chart">${items.map(x=>`<div class="col" data-act="tip" data-tip="${esc(x.tip)}" title="${esc(x.tip)}" tabindex="0">${x.label!==undefined?`<small>${esc(x.label)}</small>`:''}<i style="height:${Math.max(0,x.v/max*85)}%"></i></div>`).join('')}</div><div class="xl">${items.map(x=>`<span style="flex:1">${esc(x.x)}</span>`).join('')}</div>`}
+function timeChart(secs){const c=TIME_BINS.map(()=>0);secs.forEach(s=>c[TIME_BINS.findIndex(b=>s<=b[0])]++);
+ return chartHtml(TIME_BINS.map(([,n],i)=>({v:c[i],x:n,label:c[i],tip:n+': '+c[i]+' resposta(s)'})),Math.max(1,...c))}
+function tableHtml(head,rows){return `<div class="tbl"><table><tr>${head.map((h,i)=>`<th class="${i?'n':''}">${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`}
+const tile=(v,n)=>`<div class="tile"><b>${v}</b><span>${n}</span></div>`;
+function rReport(m){
+ const s=simScore(m),entries=Object.entries(m.res),others=Object.values(S.sims).filter(x=>x.id!==m.id&&x.t<m.t).map(x=>{const o=simScore(x);return pct(o.ok,o.n)});
+ const prev=others.length?Math.round(others.reduce((a,b)=>a+b,0)/others.length):null;
+ const by=key=>{const g=new Map();for(const[,r]of entries){const k=key(r);let o=g.get(k);if(!o)g.set(k,o={n:0,ok:0,s:0,a:0});o.n++;o.ok+=r[1];if(r[0]){o.a++;o.s+=r[2]}}
+  return [...g].sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(([k,o])=>[esc(k),o.ok+'/'+o.n,pct(o.ok,o.n)+'%',o.a?fmt(o.s/o.a):'—'])};
+ const avg=s.answered.length?s.answered.reduce((a,x)=>a+x[2],0)/s.answered.length:0,target=m.total/Math.max(1,s.n);
+ $('#app').innerHTML=`<div class="crumb">${btn('simBack','← Simulados')}</div><div class="card" data-id="${esc(m.id)}"><div class="qn">Relatório: ${esc(m.name)}</div>
+ <div class="tiles">${tile(pct(s.ok,s.n)+'%','nota ('+s.ok+' de '+s.n+')')}${tile(s.answered.length-s.ok,'erros')}${tile(s.blank,'em branco')}${tile(fmt(m.used),'tempo usado de '+fmt(m.total))}${tile(s.answered.length?fmt(avg):'—','média por questão (ritmo disponível '+fmt(target)+')')}${tile(prev===null?'—':prev+'%',prev===null?'sem simulado anterior':'média dos '+others.length+' anteriores')}</div>
+ <div class="row">${btn('revWrong','Revisar erradas','class="p"')}${btn('revBlank','Revisar em branco')}${btn('revBoth','Erradas + em branco')}${btn('revAll','Ver todas')}${btn('retry','Refazer erradas e em branco')}</div></div>
+ <div class="card"><div class="qn">Por disciplina</div>${tableHtml(['Disciplina','Acertos','%','Tempo médio'],by(r=>r[3]))}</div>
+ <div class="card"><div class="qn">Por assunto</div>${tableHtml(['Assunto','Acertos','%','Tempo médio'],by(r=>r[3]+' · '+(r[4]||'sem assunto')))}</div>
+ <div class="card"><div class="qn">Tempo por questão respondida</div>${timeChart(s.answered.map(x=>x[2]))}</div>`}
+function reviewSim(m,kind){
+ const ids=m.ids.filter(id=>{const r=m.res[id];if(!r)return false;return kind==='wrong'?r[0]&&!r[1]:kind==='blank'?!r[0]:kind==='both'?!r[1]:true});
+ const picks={};for(const id of m.ids)picks[id]=m.res[id]?.[0]||'';
+ startSession('Revisão: '+m.name,ids,{picks,kind:'review'})}
+
+/* ----- revisão espaçada, prioridades e flashcards ----- */
+function priorities(){
+ const g=groups(),weak=g.filter(o=>o.n>=3&&o.ok/o.n<.8).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,5),slow=g.filter(o=>o.n>=3&&o.s/o.n>S.cfg.pace).sort((a,b)=>b.s/b.n-a.s/a.n).slice(0,5),T=traps();
+ const row=(o,info)=>`<div class="item"><div><b>${esc(o.tema)}</b><div class="mu">${esc(o.disc)} · ${info}</div></div><div class="row">${btn('prio','Treinar',`data-d="${esc(o.disc)}" data-t="${esc(o.raw)}"`)}</div></div>`;
+ return `<div class="card"><div class="qn">Prioridades</div><p class="mu">Assuntos com pelo menos 3 tentativas.</p>
+ <div class="chkt">Menor acerto (abaixo de 80%)</div>${weak.map(o=>row(o,pct(o.ok,o.n)+'% em '+o.n+' tentativas')).join('')||'<p class="mu">Nenhum gargalo por enquanto.</p>'}
+ <div class="chkt">Lentos (média acima de ${fmt(S.cfg.pace)})</div>${slow.map(o=>row(o,'média '+fmt(o.s/o.n))).join('')||'<p class="mu">Nenhum.</p>'}
+ <div class="item"><div><b>Questões armadilha</b><div class="mu">${T.length} lentas e erradas</div></div><div class="row">${btn('trapT','Treinar',T.length?'':'disabled')}</div></div></div>`}
+const cards=()=>Object.values(S.cards).sort((a,b)=>(b.t||0)-(a.t||0));
+function rReview(){
+ if(V.fc)return rFlash();
+ const live=all().filter(q=>S.srs[q.id]&&!S.srs[q.id].done),due=live.filter(q=>isDue(q.id)),next={};
+ for(const q of live)if(!isDue(q.id)){const d=S.srs[q.id].due;next[d]=(next[d]||0)+1}
+ const C=cards(),cd=C.filter(c=>c.due<=ymd());
+ $('#app').innerHTML=`<div class="card"><div class="qn">Revisão espaçada</div><p class="mu">Erradas e marcadas ⚑ voltam em ${INT.join(', ')} dias. Acertou na data, avança; errou, recomeça.</p>
+ <div class="tiles">${tile(due.length,'para hoje')}${tile(live.length-due.length,'agendadas')}${tile(all().filter(q=>S.srs[q.id]?.done).length,'ciclo concluído')}</div>
+ <div class="row">${btn('srs','▶ Revisar agora ('+due.length+')',`class="p" ${due.length?'':'disabled'}`)}${btn('allErr','Refazer todos os erros')}${btn('allRev','Refazer marcadas ⚑')}</div>
+ ${Object.keys(next).length?`<p class="mu">Próximas: ${Object.keys(next).sort().slice(0,7).map(d=>br(d)+' ('+next[d]+')').join(' · ')}</p>`:''}</div>
+ ${priorities()}
+ <div class="card"><div class="head"><div class="qn">Flashcards <small>(${C.length} cartões, ${cd.length} para hoje)</small></div><div class="row" style="margin:0">${btn('fcStart','Revisar hoje',`class="p" ${cd.length?'':'disabled'}`)}${btn('fcAll','Todos',C.length?'':'disabled')}${btn('fcNew','＋ Novo')}</div></div>
+ ${V.cardForm?cardFormHtml(V.cardForm):''}
+ ${C.map(c=>`<div class="item" data-id="${esc(c.id)}"><div><b>${esc(String(c.f).slice(0,140))}</b><div class="mu">${esc(String(c.b).slice(0,140))} · revisão ${br(c.due)}</div></div><div class="row">${c.qid&&bank.has(c.qid)?btn('fcQ','Ver questão'):''}${btn('fcEdit','Editar')}${btn('fcDel','Excluir','class="danger"')}</div></div>`).join('')||'<p class="mu">Crie cartões pelo botão ＋ Flashcard em qualquer questão.</p>'}</div>`}
+function rFlash(){const F=V.fc,c=S.cards[F.ids[F.i]];
+ if(!c){V.fc=null;toast('Revisão de cartões concluída.');return rReview()}
+ $('#app').innerHTML=`<div class="crumb">Flashcards › <b>${F.i+1} de ${F.ids.length}</b><span class="sp"></span>${btn('fcExit','✕ Sair')}</div><div class="card"><div class="chkt">${F.flipped?'Verso':'Frente'} (toque para virar)</div><div class="flash" data-act="flip" role="button" tabindex="0">${esc(F.flipped?c.b:c.f)}</div>
+ <div class="nav">${F.flipped?btn('fcNo','✖ Errei','class="danger"')+btn('fcYes','✔ Acertei','class="p"'):btn('flip','Virar','class="p"')}</div><div class="short">Atalhos: espaço vira · 1 errei · 2 acertei · Esc sai</div></div>`}
+function gradeCard(ok){const F=V.fc,c=S.cards[F.ids[F.i]];if(!c||!F.flipped)return;
+ S.cards[c.id]={...c,step:ok?(c.step||0)+1:0,due:addDays(ok?INT[Math.min(c.step||0,INT.length-1)]:1),u:Date.now()};F.i++;F.flipped=false;save();render()}
+
+/* ----- estatísticas ----- */
+function rSt(){
+ const m={};for(const q of all()){const o=m[q.disc]??={t:0,a:0,ok:0,s:0},r=S.ans[q.id];o.t++;if(r){o.a++;o.s+=r.s||0;if(r.ok)o.ok++}}
+ const ns=sortPt(Object.keys(m)),T=ns.reduce((x,n)=>({t:x.t+m[n].t,a:x.a+m[n].a,ok:x.ok+m[n].ok}),{t:0,a:0,ok:0});
+ const H=S.hist.filter(h=>bank.has(h[0])),days=new Map();
+ for(const[,t,ok,s]of H){const d=ymd(new Date(t));let o=days.get(d);if(!o)days.set(d,o={n:0,ok:0,s:0});o.n++;o.ok+=ok;o.s+=s||0}
+ const D=[...days].sort().slice(-20),sum=L=>L.reduce((x,h)=>({n:x.n+1,ok:x.ok+h[2],s:x.s+(h[3]||0)}),{n:0,ok:0,s:0});
+ const cut=Date.now()-7*864e5,now7=sum(H.filter(h=>h[1]>=cut)),old=sum(H.filter(h=>h[1]<cut)),tot=sum(H);
+ const sims=Object.values(S.sims).sort((a,b)=>a.t-b.t).slice(-15),G=groups().sort((a,b)=>a.disc.localeCompare(b.disc,'pt')||a.tema.localeCompare(b.tema,'pt')),TR=traps().slice(0,8),hs=hstats();
+ $('#app').innerHTML=`<div class="card"><div class="qn">Estatísticas</div><p>${T.t} questões · ${T.a} resolvidas · <span class="g">${T.ok} acertos</span> · <span class="rd">${T.a-T.ok} erros</span> · ${pct(T.ok,T.a)}% de aproveitamento</p>`+
+ ns.map(n=>{const o=m[n];return `<div class="srow"><b>${esc(n)}</b> <span class="mu">${o.a}/${o.t} resolvidas · ${pct(o.ok,o.a)}% de acerto${o.a?' · '+fmt(o.s/o.a)+' por questão':''}</span><div class="bar"><i style="width:${o.a/o.t*100}%"></i></div></div>`}).join('')+`</div>
+ <div class="card"><div class="qn">Ritmo e comparação com você mesmo</div><p class="mu">Não há dados de turma no banco; a referência é o seu próprio histórico e a sua meta de tempo.</p>
+ <div class="tiles">${tile(tot.n,'tentativas no total')}${tile(now7.n?pct(now7.ok,now7.n)+'%':'—','acerto nos últimos 7 dias')}${tile(old.n?pct(old.ok,old.n)+'%':'—','acerto antes disso')}${tile(now7.n?fmt(now7.s/now7.n):'—','tempo médio 7 dias')}${tile(old.n?fmt(old.s/old.n):'—','tempo médio antes')}</div>
+ <label class="mu" style="display:block;margin-top:10px">Meta de tempo por questão (segundos): <input data-chg="pace" type="number" min="10" max="3600" value="${S.cfg.pace}" style="width:90px"></label></div>
+ <div class="card"><div class="qn">Evolução do aproveitamento <small>(% de acerto por dia de estudo)</small></div>${D.length?chartHtml(D.map(([d,o],i)=>({v:pct(o.ok,o.n),x:D.length<9||i%Math.ceil(D.length/6)===0?br(d):'',label:D.length<11?pct(o.ok,o.n)+'%':undefined,tip:br(d)+': '+pct(o.ok,o.n)+'% ('+o.ok+'/'+o.n+')'})),100)+`<details><summary class="mu">Ver tabela</summary>${tableHtml(['Dia','Tentativas','Acerto','Tempo médio'],D.map(([d,o])=>[br(d),o.n,pct(o.ok,o.n)+'%',fmt(o.s/o.n)]))}</details>`:'<p class="mu">Responda questões para ver a evolução.</p>'}</div>
+ ${sims.length?`<div class="card"><div class="qn">Simulados <small>(nota %, do mais antigo ao mais recente)</small></div>${chartHtml(sims.map(x=>{const s=simScore(x),p=pct(s.ok,s.n);return{v:p,x:br(ymd(new Date(x.t))),label:p+'%',tip:x.name+': '+p+'%'}}),100)}</div>`:''}
+ <div class="card"><div class="qn">Distribuição do tempo gasto</div>${H.length?timeChart(H.map(h=>h[3]||0)):'<p class="mu">Sem dados.</p>'}</div>
+ ${priorities()}
+ ${TR.length?`<div class="card"><div class="qn">Questões armadilha</div>${TR.map(q=>{const h=hs.get(q.id);return `<div class="item"><div>${esc(q.stem.slice(0,130))}…<div class="mu">${esc(q.disc)} · média ${fmt(h.s/h.n)} · ${pct(h.ok,h.n)}% de acerto</div></div><div class="row">${btn('one','Abrir',`data-q="${esc(q.id)}"`)}</div></div>`}).join('')}</div>`:''}
+ <div class="card"><div class="qn">Desempenho por assunto</div>${G.length?tableHtml(['Disciplina · assunto','Tentativas','Acerto','Tempo médio'],G.map(o=>[esc(o.disc+' · '+o.tema),o.n,pct(o.ok,o.n)+'%',fmt(o.s/o.n)])):'<p class="mu">Sem dados.</p>'}</div>`}
+
+/* ----- importar, backup e zerar ----- */
+function rImp(){
+ $('#app').innerHTML=`<div class="card"><div class="qn">Importar PDFs</div><div class="drop" id="drop" data-act="pickPdf" role="button" tabindex="0">Arraste os PDFs aqui<br><span class="mu">ou toque para escolher (vários de uma vez)</span><input type="file" id="file" data-chg="pdfs" accept="application/pdf" multiple hidden></div><div id="log" class="mu">${LOGS.map(esc).join('<br>')}</div><p class="mu">Questões repetidas não duplicam e o que você já respondeu continua marcado. ${bank.size} questões no banco, salvas na sua conta.</p></div>
+ <div class="card"><div class="qn">Backup</div><p class="mu">Exporta respostas, anotações, cadernos, simulados, revisões e flashcards. Importar apenas mescla: nada atual é apagado.</p>
+ <label class="mu"><input type="checkbox" id="bq" checked> incluir as questões importadas</label><div class="row">${btn('export','⬇ Exportar backup JSON')}${btn('pickBackup','⬆ Importar backup')}<input type="file" id="bk" data-chg="backup" accept="application/json,.json" hidden></div></div>
+ <div class="card"><div class="qn">Zerar progresso</div><p class="mu">Apaga respostas, histórico e agenda de revisão do escopo escolhido. Exporte um backup antes se quiser voltar atrás.</p>
+ <div class="row"><select id="rsc"><option value="all">Todo o banco</option>${uniq('disc').map(d=>opt('d:'+d,'Disciplina: '+d,'')).join('')}${decks().map(d=>opt('k:'+d.id,'Caderno: '+d.name,'')).join('')}</select><label class="mu"><input type="checkbox" id="rkeep" checked> manter anotações, favoritos e ⚑</label>${btn('reset','Zerar','class="danger"')}</div></div>
+ <div class="card"><div class="qn">Sincronização</div><p class="mu">${pending()?'Há alterações aguardando envio.':'Tudo enviado.'} Sem conexão, as respostas ficam guardadas neste aparelho e sobem sozinhas quando ela voltar.</p><div class="row">${btn('syncNow','Sincronizar agora')}</div></div>`;
+ const dz=$('#drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');importFiles([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.name)))}}
-async function importFiles(files){LOGS=[];const up=()=>{const e=$('#log');if(e)e.innerHTML=LOGS.map(esc).join('<br>')};
+async function importFiles(files){
+ LOGS=[];const up=()=>{const e=$('#log');if(e)e.innerHTML=LOGS.map(esc).join('<br>')};
  for(const f of files){const k=LOGS.push('⏳ '+f.name)-1;up();
-  try{const p=parse(await readPdf(f),f.name),b=bank.size;absorb(p);await store.put('pdf_'+hash(f.name),{name:p.name,disc:p.disc,tema:p.tema,qs:p.qs});
-   const n=bank.size-b;LOGS[k]=`✅ ${f.name}: ${n} nova(s), ${p.qs.length-n} já existia(m)`+(p.bad.length?` · não li as questões ${p.bad.join(', ')}`:'')}
-  catch(e){LOGS[k]='⚠️ '+f.name+': '+e.message}up()}}
+  try{await loadPdfJs();const p=parse(await readPdf(f),f.name),b=bank.size,id='pdf_'+hash(f.name),data={name:p.name,disc:p.disc,tema:p.tema,qs:p.qs};
+   /* reimportação do mesmo arquivo substitui o conteúdo no banco do navegador também */
+   for(const q of p.qs){const old=bank.get(q.id);if(old&&old.src===p.name)bank.set(q.id,{...old,...q,disc:p.disc,tema:p.tema,_n:undefined})}
+   addPdf({id,...data});NET.queue[id]=data;persist();cacheBank();await sync();if(NET.queue[id]&&NET.state==='ok')await sync();
+   const n=bank.size-b;LOGS[k]=`✅ ${f.name}: ${n} nova(s), ${p.qs.length-n} já existia(m)`+(p.bad.length?` · não li as questões ${p.bad.join(', ')}`:'')+(NET.queue[id]?(NET.localOk?' · guardado no aparelho, será enviado quando houver conexão':' · NÃO foi salvo: sem conexão e sem espaço local'):'')}
+  catch(e){LOGS[k]='⚠️ '+f.name+': '+e.message}up()}
+ invalidate();if(V.tab==='imp')render()}
+function exportBackup(){
+ const data={app:'pmpe-backup',v:2,at:new Date().toISOString(),estado:S};if($('#bq').checked)data.pdfs=[...PDFS.values()];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='backup-pmpe-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function importBackup(file){
+ try{const d=JSON.parse(await file.text());if(d?.app!=='pmpe-backup'||!isObj(d.estado))throw new Error('não é um backup deste app');
+  const inc=normalize(d.estado),now=Date.now();inc.run=null;
+  /* o que foi apagado depois do backup volta, com data de agora */
+  for(const k of MAPS){for(const[id,r]of Object.entries(inc[k]))if(S.tomb[k][id]>=rv(r)){r.u=now;delete S.tomb[k][id]}inc.tomb[k]={}}
+  const back=new Set();for(const h of inc.hist)if(S.tomb.hist[h[0]]>=(h[5]||h[1])){h[5]=now;back.add(h[0])}back.forEach(id=>delete S.tomb.hist[id]);inc.tomb.hist={};
+  S=merge(S,inc);
+  let n=0;for(const p of Array.isArray(d.pdfs)?d.pdfs:[]){
+   if(typeof p?.id!=='string'||PDFS.has(p.id)||!Array.isArray(p.qs)||!p.qs.every(q=>typeof q?.id==='string'&&typeof q.stem==='string'&&Array.isArray(q.alts)))continue;
+   const{id,...data}=p;addPdf(p);NET.queue[id]=data;n++}
+  seed();invalidate();cacheBank();save();render();toast('Backup importado'+(n?' ('+n+' PDFs recuperados)':'')+'.')}
+ catch(e){toast('Não consegui importar: '+e.message,6000)}}
+function resetProgress(ids,all_,keep){
+ const now=Date.now(),set=new Set(ids);
+ for(const id of set){drop('ans',id);drop('srs',id);S.tomb.hist[id]=now;
+  if(!keep)drop('meta',id);else if(S.meta[id]?.cut?.length)S.meta[id]={...S.meta[id],cut:[],u:now}}
+ S.hist=S.hist.filter(h=>!set.has(h[0]));
+ if(all_){Object.keys(S.sims).forEach(id=>drop('sims',id));if(S.run){S.tomb.sims[S.run.id]=now;S.run=null}V.report=null}
+ endSession();invalidate();save();render();toast('Progresso zerado em '+set.size+' questão(ões).')}
+
+/* ---------- 8. eventos e início ---------- */
+const nav=i=>{V.i=i;render()};
+const simGo=i=>{S.run.cur=Math.max(0,Math.min(S.run.ids.length-1,i));touchRun();render()};
+const idOf=el=>el.closest('[data-id]')?.dataset.id;
+const ids=f=>all().filter(f).map(q=>q.id);
+const ACT={
+ alt(el){const q=curQ(),l=el.dataset.l;if(!q)return;
+  if(V.tab==='sim'){const R=S.run;if(R.picks[q.id]===l)delete R.picks[q.id];else R.picks[q.id]=l;touchRun();render();return}
+  if(rec(q))return;const r=record(q,l,(Date.now()-t0)/1000,'T');if(V.ctx?.fresh)V.ctx.got[q.id]=r;V.open=false;save();render()},
+ cut(el){const q=curQ(),c=el.dataset.c,sim=V.tab==='sim',cur=[...((sim?S.run.cut[q.id]:S.meta[q.id]?.cut)||[])],k=cur.indexOf(c);k<0?cur.push(c):cur.splice(k,1);
+  if(sim){S.run.cut[q.id]=cur;touchRun()}else setMeta(q.id,{cut:cur});render()},
+ star(){const q=curQ();setMeta(q.id,{star:!S.meta[q.id]?.star});render()},
+ rv(){const q=curQ(),on=!S.meta[q.id]?.rev;setMeta(q.id,{rev:on});const e=S.srs[q.id];
+  if(on&&(!e||e.done))S.srs[q.id]={step:0,due:addDays(INT[0]),lapses:e?.lapses||0,src:'rev',u:Date.now()};else if(!on&&e?.src==='rev'&&!e.lapses)drop('srs',q.id);save();render()},
+ nb(){V.nt=!V.nt;render();$('#nt')?.focus()},
+ res(){V.open=!V.open;render()},
+ redo(){const q=curQ();if(V.ctx?.fresh){delete V.ctx.got[q.id];delete V.ctx.adj[q.id]}else drop('ans',q.id);t0=Date.now();save();render()},
+ adv(){const q=curQ();advance(q.id);V.ctx.adj[q.id]=1;save();render()},
+ reinf(){const q=curQ();reinforce(q.id);V.ctx.adj[q.id]=1;save();render()},
+ first:()=>nav(0),last:()=>nav(V.queue.length-1),rand:()=>nav(Math.floor(Math.random()*V.queue.length)),prev:()=>nav(V.i-1),next:()=>nav(V.i+1),
+ open(el){V.i=+el.dataset.i;go('q')},
+ more(){if(V.more||V.tema||V.src||V.dif!=='all'){V.more=false;V.tema=V.src='';V.dif='all';V.i=0}else V.more=true;render()},
+ exitCtx(){endSession();render()},goSim:()=>go('sim'),
+ pickDeck(){V.deckPick=!V.deckPick;V.cardForm=null;render()},closePick(){V.deckPick=false;render()},
+ quickDeck(){const name=$('#nd').value.trim();if(!name)return toast('Dê um nome ao caderno.');const id=uid();S.decks[id]={id,name,filter:null,ids:[curQ().id],t:Date.now(),u:Date.now()};save();render();toast('Caderno criado.')},
+ newCard(){const q=curQ(),sel=String(getSelection()||'').trim(),r=rec(q);V.deckPick=false;
+  V.cardForm={qid:q.id,f:q.stem.slice(0,400),b:sel||S.meta[q.id]?.note||(r?'Gabarito '+q.ans+') '+(q.alts[LT.indexOf(q.ans)]||''):'')};render();$('#cb')?.focus()},
+ fcNew(){V.cardForm={qid:null,f:'',b:''};render();$('#cf')?.focus()},
+ fcEdit(el){const c=S.cards[idOf(el)];V.cardForm={...c};render();$('#cf')?.scrollIntoView({block:'center'})},
+ cancelCard(){V.cardForm=null;render()},
+ saveCard(){const f=$('#cf').value.trim(),b=$('#cb').value.trim();if(!f||!b)return toast('Preencha frente e verso.');const c=V.cardForm,id=c.id||uid();
+  S.cards[id]={step:0,due:ymd(),t:Date.now(),...c,id,f,b,u:Date.now()};V.cardForm=null;save();render();toast('Cartão salvo (aba Revisão).')},
+ fcDel(el){if(!confirm('Excluir este cartão?'))return;drop('cards',idOf(el));save();render()},
+ fcQ(el){const q=S.cards[idOf(el)].qid;startSession('Questão do cartão',[q])},
+ fcStart(){V.fc={ids:shuffle(cards().filter(c=>c.due<=ymd()).map(c=>c.id)),i:0,flipped:false};render()},
+ fcAll(){V.fc={ids:shuffle(cards().map(c=>c.id)),i:0,flipped:false};render()},
+ fcExit(){V.fc=null;render()},flip(){V.fc.flipped=!V.fc.flipped;render()},fcNo:()=>gradeCard(false),fcYes:()=>gradeCard(true),
+ newDeck:()=>editDeck(null),dkEdit:el=>editDeck(S.decks[idOf(el)]),cancelDeck(){V.deckForm=null;render()},
+ clearManual(){readDeckForm().ids=[];render()},
+ saveDeck(){const F=readDeckForm();if(!F.name.trim())return toast('Dê um nome ao caderno.');const id=F.id||uid(),d=formDeck({...F,id});
+  S.decks[id]={...d,name:F.name.trim(),t:S.decks[id]?.t||Date.now(),u:Date.now()};V.deckForm=null;save();render()},
+ dkTrain(el){const d=S.decks[idOf(el)];startSession(d.name,deckIds(d),{kind:'deck'})},
+ dkFresh(el){const d=S.decks[idOf(el)];startSession(d.name+' (do zero)',deckIds(d),{kind:'deck',fresh:true})},
+ dkSim(el){const id=idOf(el),n=deckIds(S.decks[id]).length;V.simForm=simDefaults({source:id,name:S.decks[id].name,qty:n||30,min:Math.max(1,Math.ceil(n*S.cfg.pace/60))});V.report=null;if(S.run)toast('Já há um simulado em andamento.');go('sim')},
+ dkReset(el){const d=S.decks[idOf(el)],L=deckIds(d);if(confirm(`Zerar respostas e estatísticas de ${L.length} questão(ões) de "${d.name}"? Anotações e favoritos ficam.`))resetProgress(L,false,true)},
+ dkDel(el){const d=S.decks[idOf(el)];if(!confirm(`Excluir o caderno "${d.name}"? As questões e respostas não são apagadas.`))return;drop('decks',d.id);save();render()},
+ srs(){startSession('Revisão de hoje',shuffle(ids(q=>isDue(q.id))),{kind:'srs',fresh:true})},
+ allErr(){startSession('Meus erros',ids(q=>byStatus(q,'err')),{kind:'srs',fresh:true})},
+ allRev(){startSession('Marcadas para revisar',ids(q=>byStatus(q,'rev')),{kind:'srs',fresh:true})},
+ prio(el){const{d,t}=el.dataset;startSession('Prioridade: '+(t||d),ids(q=>q.disc===d&&(q.tema||'')===t),{fresh:true})},
+ trapT(){startSession('Questões armadilha',traps().map(q=>q.id),{fresh:true})},
+ one(el){startSession('Questão armadilha',[el.dataset.q],{fresh:true})},
+ startSim,pause:pauseSim,finish:()=>finishSim(false),
+ abort(){if(!confirm('Descartar este simulado? Nada será registrado.'))return;S.tomb.sims[S.run.id]=Date.now();S.run=null;save();render()},
+ flag(){const R=S.run,id=R.ids[R.cur];R.flags[id]=!R.flags[id];touchRun();render()},
+ sprev:()=>simGo(S.run.cur-1),snext:()=>simGo(S.run.cur+1),sgo(el){if(S.run.since){simGo(+el.dataset.i);scrollTo(0,0)}},
+ simOpen(el){V.report=idOf(el);render();scrollTo(0,0)},simBack(){V.report=null;render()},
+ simDel(el){if(!confirm('Excluir este relatório? As respostas continuam no seu histórico.'))return;drop('sims',idOf(el));save();render()},
+ revWrong:el=>reviewSim(S.sims[idOf(el)],'wrong'),revBlank:el=>reviewSim(S.sims[idOf(el)],'blank'),revBoth:el=>reviewSim(S.sims[idOf(el)],'both'),revAll:el=>reviewSim(S.sims[idOf(el)],'all'),
+ retry(el){const m=S.sims[idOf(el)];startSession('Refazer: '+m.name,m.ids.filter(id=>!m.res[id]?.[1]),{fresh:true})},
+ tip:el=>toast(el.dataset.tip),
+ pickPdf:()=>$('#file').click(),pickBackup:()=>$('#bk').click(),export:exportBackup,
+ reset(){const v=$('#rsc').value,keep=$('#rkeep').checked,name=$('#rsc').selectedOptions[0].textContent;
+  const L=v==='all'?[...new Set([...bank.keys(),...Object.keys(S.ans),...Object.keys(S.meta),...S.hist.map(h=>h[0])])]:v.startsWith('d:')?ids(q=>q.disc===v.slice(2)):deckIds(S.decks[v.slice(2)]);
+  if(confirm(`Zerar o progresso de: ${name} (${L.length} questões)?${keep?'':' Anotações, favoritos e marcas também serão apagados.'}`))resetProgress(L,v==='all',keep)},
+ syncNow(){NET.pulled=false;sync().then(()=>{toast(NET.state==='ok'?'Sincronizado.':'Sem conexão por enquanto.');softRender()})}};
+const CHG={
+ disc(v){V.disc=v||null;V.tema='';V.src='';V.i=0},filter(v){V.filter=v;V.i=0},q(v){V.q=v.trim();V.i=0},tema(v){V.tema=v;V.i=0},dif(v){V.dif=v;V.i=0},src(v){V.src=v;V.i=0}};
+const app=$('#app');
+app.addEventListener('click',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ const el=e.target.closest('[data-act]');if(!el||el.disabled)return;if(el.tagName==='A')e.preventDefault();ACT[el.dataset.act]?.(el)});
+app.addEventListener('change',e=>{
+ const el=e.target,k=el.dataset.chg;
+ if(CHG[k]){CHG[k](el.value);render();return}
+ if(k==='goto'){const n=+el.value;if(n>=1&&n<=V.queue.length)nav(n-1);return}
+ if(k==='pdfs'){importFiles([...el.files]);el.value='';return}
+ if(k==='backup'){if(el.files[0])importBackup(el.files[0]);el.value='';return}
+ if(k==='pace'){const n=Math.round(+el.value);if(n>=10&&n<=3600){S.cfg={...S.cfg,pace:n,u:Date.now()};save();render()}return}
+ if(k==='inDeck'){const d=S.decks[el.dataset.id],id=curQ().id,set=new Set(d.ids||[]);el.checked?set.add(id):set.delete(id);S.decks[d.id]={...d,ids:[...set],u:Date.now()};save();return}
+ const form=el.closest('[data-form]')?.dataset.form;if(!form)return;
+ /* atualiza só contagem e listas dependentes, sem recriar o formulário */
+ const F=form==='deck'?readDeckForm():readSimForm();
+ if(el.name==='discs'){const pool=F.discs.length?all().filter(q=>F.discs.includes(q.disc)):all(),temas=uniq('tema',pool);F.temas=F.temas.filter(t=>temas.includes(t));$('#temaBox').innerHTML=checks('temas','Assuntos',temas,F.temas)}
+ if(form==='deck')$('#dcount').textContent=deckIds(formDeck(F)).length+' questões neste caderno agora.';else $('#scount').textContent=simPool(F).length+' questões disponíveis.'});
+app.addEventListener('input',e=>{if(e.target.dataset.inp==='note')setMeta(curQ().id,{note:e.target.value});
+ else if(V.cardForm&&(e.target.id==='cf'||e.target.id==='cb'))V.cardForm[e.target.id==='cf'?'f':'b']=e.target.value});
+$('#nav').onclick=e=>{const b=e.target.closest('.tb');if(!b)return;V.fc=null;if(b.dataset.t==='q')invalidate();go(b.dataset.t)};
 $('#thm').onclick=theme;$('#fp').onclick=()=>setFs(fs+1);$('#fm').onclick=()=>setFs(fs-1);
-const foc=on=>{V.focus=on;if(on)V.tab='q';render()};$('#foc').onclick=()=>foc(!V.focus);$('#xf').onclick=()=>foc(false);
-document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||V.tab!=='q')return;const k=e.key.toUpperCase();
- if(k==='ARROWRIGHT')$('#nx')?.click();else if(k==='ARROWLEFT')$('#pv')?.click();else if(k==='F')foc(!V.focus);else if(k==='ESCAPE')foc(false);else if(k==='R')$('#vr')?.click();
- else if(/^[A-E1-5]$/.test(k)){const l=LT[/\d/.test(k)?+k-1:LT.indexOf(k)];document.querySelector('.al[data-l="'+l+'"]:not(.done)')?.click()}});
-setInterval(()=>{const e=$('#tm');if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000);
-async function boot(){try{for(const d of await store.load()){if(d.id==='progresso'){ans=d.ans||{};meta=d.meta||{}}else absorb(d)}}
- catch(e){if(e.message==='codigo'){CODE='';try{localStorage.removeItem('pcode')}catch(_){}return login('Código inválido.')}return login('Não consegui conectar ('+e.message+').')}
- if(!bank.size)V.tab='imp';render()}
-function login(msg){$('#nav').innerHTML='';$('#app').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><div class="qn">🔒 Entrar</div><p class="mu">${esc(msg||'Digite seu código de acesso.')}</p><input id="cd" type="password" placeholder="Código" style="width:100%"><button class="p" id="ok" style="width:100%;margin-top:10px">Entrar</button></div>`;
- const go=()=>{CODE=$('#cd').value.trim();if(!CODE)return;try{localStorage.setItem('pcode',CODE)}catch(e){}boot()};$('#ok').onclick=go;$('#cd').onkeydown=e=>{if(e.key==='Enter')go()}}
-$('#out').onclick=()=>{try{localStorage.removeItem('pcode')}catch(e){}location.reload()};
-(async()=>{store=await initStore();if(!SB_URL.startsWith('http'))return login('Falta configurar SB_URL no arquivo.');CODE?boot():login()})();
+const foc=on=>{V.focus=on;if(on&&!(V.tab==='sim'&&S.run))V.tab='q';if(NET.ready)render()};
+$('#foc').onclick=()=>foc(!V.focus);$('#xf').onclick=()=>foc(false);
+$('#syn').onclick=()=>ACT.syncNow();
+document.addEventListener('keydown',e=>{
+ if(!NET.ready||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toUpperCase(),onBtn=e.target.tagName==='BUTTON';
+ if((k==='ENTER'||k===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click();return}
+ if(V.tab==='rev'&&V.fc){if(k===' '&&!onBtn){e.preventDefault();ACT.flip()}else if(k==='1')gradeCard(false);else if(k==='2')gradeCard(true);else if(k==='ESCAPE')ACT.fcExit();return}
+ const sim=V.tab==='sim'&&S.run;if(V.tab!=='q'&&!sim)return;
+ if(k==='ARROWRIGHT')$('#nx')?.click();else if(k==='ARROWLEFT')$('#pv')?.click();else if(k==='F')foc(!V.focus);else if(k==='ESCAPE')foc(false);
+ else if(k==='R'&&!sim)$('#vr')?.click();else if(k==='M'&&sim&&S.run.since)ACT.flag();else if(k==='P'&&sim)pauseSim();
+ else if(/^[A-E1-5]$/.test(k)){const l=/\d/.test(k)?LT[+k-1]:k;$('.al[data-l="'+l+'"]:not(.done)')?.click()}});
+let tickLast=Date.now(),tickN=0;
+setInterval(()=>{
+ const now=Date.now(),d=(now-tickLast)/1000;tickLast=now;
+ const tm=$('#tm');if(tm)tm.textContent=fmt((now-t0)/1000);
+ const R=S.run;if(!NET.ready||!R||!R.since)return;
+ const rem=remaining();if(rem<=0){finishSim(true);return}
+ if(V.tab==='sim'&&!document.hidden&&d<5){const id=R.ids[R.cur];R.times[id]=(R.times[id]||0)+d;if(++tickN%15===0)touchRun()}
+ const low=Math.min(600,R.total*.2);
+ if(rem<=60&&R.warned<2){R.warned=2;toast('⏰ Falta 1 minuto!',6000)}else if(rem<=low&&R.warned<1){R.warned=1;toast('⏰ Restam '+fmt(rem)+'.',6000)}
+ const c=$('#clk');if(c){c.textContent=fmt(rem);c.classList.toggle('low',rem<=low)}},1000);
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){hiddenAt=Date.now();if(NET.ready){if(S.run)S.run.u=Date.now();persist();if(NET.dirty)sync()}}
+ else{tickLast=Date.now();if(NET.ready&&hiddenAt&&Date.now()-hiddenAt>6e4){NET.pulled=false;sync()}}});
+addEventListener('pagehide',()=>{if(NET.ready)persist()});
+addEventListener('online',()=>sync());
+addEventListener('offline',()=>{NET.state='off';NET.pulled=false;paintSync()});
+/* outra aba do mesmo navegador gravou: mescla em vez de sobrescrever */
+addEventListener('storage',e=>{if(e.key!==K_STATE||!NET.ready)return;const c=LS.json(K_STATE);if(c?.ch===ch()){S=merge(S,normalize(c.S));HS=null}});
+
+async function boot(){
+ $('#app').innerHTML='<div class="card mu">Carregando…</div>';
+ bank=new Map();PDFS=new Map();
+ const c=LS.json(K_STATE),mine=c?.ch===ch();
+ S=normalize(mine?c.S:{v:2});Object.assign(NET,{ready:false,dirty:mine&&!!c.dirty,queue:mine&&c.queue||{},pulled:false,state:'ok'});
+ for(const[id,d]of Object.entries(NET.queue))addPdf({id,...d});
+ try{await pull()}
+ catch(e){
+  if(e.message==='codigo'){CODE='';LS.del('pcode');return login('Código inválido.')}
+  const b=LS.json(K_BANK);if(b?.ch!==ch())return login('Não consegui conectar ('+e.message+').');
+  b.pdfs.forEach(addPdf);NET.state='off';seed();toast('Sem conexão: usando a cópia deste aparelho.',6000);setTimeout(sync,15000)}
+ NET.ready=true;
+ if(!bank.size)V.tab='imp';
+ if(S.run){V.tab='sim';tickLast=Date.now();if(remaining()<=0){finishSim(true);return}}
+ render();if(pending())sync()}
+function login(msg){
+ NET.ready=false;paintSync();$('#nav').innerHTML='';$('#app').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><div class="qn">🔒 Entrar</div><p class="mu">${esc(msg||'Digite seu código de acesso.')}</p><input id="cd" type="password" placeholder="Código" aria-label="Código" style="width:100%"><button class="p" id="ok" style="width:100%;margin-top:10px">Entrar</button></div>`;
+ const enter=()=>{CODE=$('#cd').value.trim();if(!CODE)return;LS.set('pcode',CODE);boot()};$('#ok').onclick=enter;$('#cd').onkeydown=e=>{if(e.key==='Enter')enter()}}
+$('#out').onclick=async()=>{
+ if(NET.ready){persist();if(pending())await sync();
+  if(pending()){if(!confirm('Há alterações ainda não enviadas. Elas ficam guardadas neste aparelho até você entrar de novo. Sair?'))return}
+  else{LS.del(K_STATE);LS.del(K_BANK)}
+  NET.ready=false}
+ LS.del('pcode');location.reload()};
+CODE?boot():login();
 </script></body></html>
