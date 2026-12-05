@@ -56,7 +56,7 @@ try{const t=localStorage.getItem('th');if(t)document.documentElement.dataset.the
 function theme(){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('th',r.dataset.theme)}catch(e){}}
 
 /* ---------- Supabase + login por código fixo ---------- */
-const SB_URL='COLE_AQUI_A_URL_DO_PROJETO',SB_KEY='sb_publishable_ORHDh82qeSZSt3HG8AUxeQ_D7YD89yV';
+const SB_URL='https://fzpfebjklshecoeevtra.supabase.co',SB_KEY='sb_publishable_ORHDh82qeSZSt3HG8AUxeQ_D7YD89yV';
 let CODE='';try{CODE=localStorage.getItem('pcode')||''}catch(e){}
 async function rpc(fn,args){const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
  if(!r.ok){const t=await r.text();throw new Error(/codigo/i.test(t)?'codigo':'erro '+r.status)}const x=await r.text();return x?JSON.parse(x):null}
